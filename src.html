@@ -395,7 +395,7 @@ h1,h2,h3{font-family:var(--ff-head);font-weight:700;letter-spacing:-.01em;line-h
       <li><a href="#partners">Partners</a></li>
       <li><a href="#venue">Venue</a></li>
     </ul>
-    <a class="btn btn--v" href="https://www.google.com/maps/search/?api=1&amp;query=22.5411,88.3464" target="_blank" rel="noopener">Get directions<svg><use href="#i-arrow"/></svg></a>
+    <a class="btn btn--v" href="https://maps.app.goo.gl/8gj5eK1YGnTb2yf57" target="_blank" rel="noopener">Get directions<svg><use href="#i-arrow"/></svg></a>
   </div>
 </header>
 
@@ -592,7 +592,7 @@ h1,h2,h3{font-family:var(--ff-head);font-weight:700;letter-spacing:-.01em;line-h
   </div>
 </section>
 
-<!-- VENUE · light (Calcutta Club: 22.5411, 88.3464) -->
+<!-- VENUE · light (Calcutta Club: 22.5412955, 88.3464455) -->
 <section class="venue sec is-soft" id="venue" data-theme="light">
   <div class="wrap">
     <div class="sec-head rv">
@@ -611,13 +611,13 @@ h1,h2,h3{font-family:var(--ff-head);font-weight:700;letter-spacing:-.01em;line-h
           <div><dt>Address</dt><dd>The Calcutta Club<small>241, Acharya Jagadish Chandra Bose Road, Bhowanipore, Kolkata, West Bengal 700020</small></dd></div>
         </dl>
         <div class="venue__actions">
-          <a class="btn btn--navy" href="https://www.google.com/maps/search/?api=1&amp;query=22.5411,88.3464" target="_blank" rel="noopener">Get directions<svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--navy" href="https://maps.app.goo.gl/8gj5eK1YGnTb2yf57" target="_blank" rel="noopener">Get directions<svg><use href="#i-arrow"/></svg></a>
           <a class="btn btn--line" href="#" data-ics>Add to calendar<svg><use href="#i-cal"/></svg></a>
         </div>
       </div>
       <div class="venue__map rv">
-        <iframe title="Map showing The Calcutta Club, Kolkata" src="https://maps.google.com/maps?q=22.5411,88.3464&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        <a class="venue__coords" href="https://www.google.com/maps/search/?api=1&amp;query=22.5411,88.3464" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>22.5411° N, 88.3464° E</a>
+        <iframe title="Map showing The Calcutta Club, Kolkata" src="https://maps.google.com/maps?q=Calcutta+Club+Ltd,+241+AJC+Bose+Road,+Bhowanipore,+Kolkata+700020&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a class="venue__coords" href="https://maps.app.goo.gl/8gj5eK1YGnTb2yf57" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>22.5413° N, 88.3464° E</a>
       </div>
     </div>
   </div>
@@ -717,7 +717,7 @@ h1,h2,h3{font-family:var(--ff-head);font-weight:700;letter-spacing:-.01em;line-h
   const f=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Adamas Tech//Innovision//EN','BEGIN:VEVENT',
     'UID:innovision-2026@adamastech','DTSTAMP:'+f(new Date()),'DTSTART:'+f(START),'DTEND:'+f(END),
-    'SUMMARY:Innovision 26 · The Future Edition (Adamas Tech)','LOCATION:The Calcutta Club\\, 241 A.J.C. Bose Road\\, Bhowanipore\\, Kolkata 700020','GEO:22.5411;88.3464','DESCRIPTION:Keynotes\\, panels\\, the launch of Olli (Arivoo LMS AI agent) and a fireside chat with Sourav Ganguly.',
+    'SUMMARY:Innovision 26 · The Future Edition (Adamas Tech)','LOCATION:The Calcutta Club\\, 241 A.J.C. Bose Road\\, Bhowanipore\\, Kolkata 700020','GEO:22.5412955;88.3464455','DESCRIPTION:Keynotes\\, panels\\, the launch of Olli (Arivoo LMS AI agent) and a fireside chat with Sourav Ganguly.',
     'END:VEVENT','END:VCALENDAR'].join('\r\n');
   const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
   document.querySelectorAll('[data-ics]').forEach(a=>{a.href=url;a.download='innovision-26.ics'});
