@@ -241,12 +241,15 @@ h1,h2,h3{font-family:var(--ff-head);font-weight:700;letter-spacing:-.01em;line-h
 .olli-stage{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;isolation:isolate;cursor:pointer;background:radial-gradient(circle at 38% 30%,#7cc0ff 0%,#3b8cf0 28%,#1f6fe0 52%,#14479f 82%,#0e3580 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),inset 0 -30px 80px rgba(6,16,58,.45),0 0 120px -10px rgba(90,168,255,.6);transition:box-shadow .5s,transform .5s var(--ease)}
 .olli-stage:focus-visible{outline:3px solid #fff;outline-offset:6px}
 .olli-stage__ring{position:absolute;inset:7%;border-radius:50%;border:1.5px dashed rgba(255,255,255,.3);z-index:0}
-.olli{position:absolute;left:26%;top:22%;width:48%;z-index:2;transform:translateX(115%) rotate(22deg);transition:transform .9s cubic-bezier(.34,1.45,.55,1)}
+.olli{position:absolute;left:26%;top:22%;width:48%;z-index:2;transform:translateX(66%) rotate(-16deg);transition:transform .9s cubic-bezier(.34,1.45,.55,1)}
 .olli img{display:block;width:100%;height:auto;filter:drop-shadow(0 22px 26px rgba(2,6,23,.45))}
 .olli-shadow{position:absolute;left:38%;bottom:27%;width:24%;height:5%;border-radius:50%;background:rgba(2,6,23,.45);filter:blur(8px);z-index:1;opacity:0;transform:scale(.4);transition:opacity .4s .35s,transform .6s .35s var(--ease)}
-.olli-hint{position:absolute;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;gap:14px;transition:opacity .35s,transform .5s var(--ease)}
-.olli-hint b{font:700 clamp(84px,11vw,132px)/1 var(--ff-alt);color:#fff;text-shadow:0 0 40px rgba(255,255,255,.6)}
-.olli-hint__t{font:600 11px/1 var(--ff-head);letter-spacing:.2em;text-transform:uppercase;color:#e6f1ff}
+.olli-hint{position:absolute;left:13%;top:50%;z-index:3;display:grid;gap:14px;max-width:46%;translate:0 -50%;transition:opacity .35s,transform .5s var(--ease)}
+.olli-hint b{font:700 clamp(24px,3vw,34px)/1.12 var(--ff-head);color:#fff;text-shadow:0 2px 24px rgba(6,16,58,.35)}
+.olli-ripple{position:absolute;right:6%;top:44%;z-index:1}
+.olli-ripple i{position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);opacity:0}
+.olli-hint__t{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font:600 11px/1 var(--ff-head);letter-spacing:.18em;text-transform:uppercase;color:#e6f1ff}
+.olli-hint__t::before{content:"";width:18px;height:1.5px;background:currentColor}
 .h-touch{display:none}@media (hover:none){.h-mouse{display:none}.h-touch{display:inline}}
 .olli-spark{position:absolute;z-index:1;width:14px;height:14px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:.6}
 .olli-spark.s1{top:16%;right:20%}.olli-spark.s2{top:44%;left:10%;width:10px;height:10px}.olli-spark.s3{bottom:22%;right:12%;width:18px;height:18px}
@@ -257,20 +260,23 @@ h1,h2,h3{font-family:var(--ff-head);font-weight:700;letter-spacing:-.01em;line-h
 .teaser__vis:hover .olli,.teaser__vis.is-open .olli,.olli-stage:focus-visible .olli{transform:none}
 .teaser__vis:hover .olli-shadow,.teaser__vis.is-open .olli-shadow,.olli-stage:focus-visible .olli-shadow{opacity:1;transform:none}
 .teaser__vis:hover .olli-hint,.teaser__vis.is-open .olli-hint,.olli-stage:focus-visible .olli-hint{opacity:0;transform:translateX(-30%)}
+.teaser__vis:hover .olli-ripple,.teaser__vis.is-open .olli-ripple{display:none}
 .teaser__vis:hover .olli-bubble,.teaser__vis.is-open .olli-bubble,.teaser__vis:has(.olli-stage:focus-visible) .olli-bubble{opacity:1;transform:none;transition-delay:.55s}
 .teaser__vis:hover .olli-stage,.teaser__vis.is-open .olli-stage{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -30px 80px rgba(6,16,58,.4),0 0 160px 0 rgba(90,168,255,.75)}
 @media (prefers-reduced-motion:no-preference){
   .teaser__vis:hover .olli img,.teaser__vis.is-open .olli img{animation:olliBob 3s ease-in-out .9s infinite}
   .olli-spark{animation:twinkle 2.6s ease-in-out infinite}.olli-spark.s2{animation-delay:.8s}.olli-spark.s3{animation-delay:1.6s}
   .olli-stage__ring{animation:spin 40s linear infinite}
-  .olli-hint b{animation:pulseQ 2.4s ease-in-out infinite}
+  .teaser__vis:not(:hover):not(.is-open) .olli-stage:not(:focus-visible) .olli{animation:peek 3.8s ease-in-out infinite}
+  .olli-ripple i{animation:ripple 3s ease-out infinite}.olli-ripple i:nth-child(2){animation-delay:1s}.olli-ripple i:nth-child(3){animation-delay:2s}
 }
 @media (prefers-reduced-motion:reduce){.olli,.olli-bubble,.olli-hint,.olli-shadow{transition:none}}
 @keyframes olliBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulseQ{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@media (max-width:900px){.teaser .olli-bubble{left:0;top:-6%;font-size:13px}}
+@keyframes peek{0%,100%{transform:translateX(66%) rotate(-16deg)}40%{transform:translateX(52%) rotate(-8deg)}55%{transform:translateX(54%) rotate(-12deg)}70%{transform:translateX(52%) rotate(-8deg)}}
+@keyframes ripple{0%{transform:scale(.4);opacity:.7}100%{transform:scale(2);opacity:0}}
+@media (max-width:900px){.teaser .olli-bubble{left:0;top:-6%;font-size:13px}.olli-hint{left:11%}.olli-hint b{font-size:22px}.olli-hint__t{font-size:10px;letter-spacing:.12em}}
 @media (max-width:900px){.teaser{grid-template-columns:1fr}.teaser__vis{max-width:340px;margin-top:24px}}
 
 /* ---- partners & sponsors (light · clients logo board) ---- */
@@ -575,7 +581,8 @@ h1,h2,h3{font-family:var(--ff-head);font-weight:700;letter-spacing:-.01em;line-h
       <div class="olli-stage" id="olliStage" role="button" tabindex="0" aria-label="Meet Olli">
         <span class="olli-stage__ring" aria-hidden="true"></span>
         <span class="olli-spark s1" aria-hidden="true"></span><span class="olli-spark s2" aria-hidden="true"></span><span class="olli-spark s3" aria-hidden="true"></span>
-        <span class="olli-hint" aria-hidden="true"><b>?</b><span class="olli-hint__t"><span class="h-mouse">Hover</span><span class="h-touch">Tap</span> to meet our AI agent</span></span>
+        <span class="olli-hint" aria-hidden="true"><b>Psst…<br>someone’s<br>here.</b><span class="olli-hint__t"><span class="h-mouse">Hover</span><span class="h-touch">Tap</span> to say hello</span></span>
+        <span class="olli-ripple" aria-hidden="true"><i></i><i></i><i></i></span>
         <div class="olli" aria-hidden="true"><img src="assets/olli-cutout.png" alt=""></div>
         <span class="olli-shadow" aria-hidden="true"></span>
       </div>
