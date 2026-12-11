@@ -43,7 +43,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:400 16px/1.6 var(--ff-body);color:var(--text);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font:400 16px/1.6 var(--ff-body);color:var(--text);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .wrap{width:var(--wrap);margin-inline:auto}
@@ -166,7 +166,7 @@ h1,h2,h3{font-family:var(--ff-head);font-weight:700;letter-spacing:-.01em;line-h
 @media (max-width:900px){.about__grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
 /* ---- agenda (light) ---- */
 .agenda__wrap{display:grid;grid-template-columns:290px 1fr;gap:clamp(28px,5vw,64px);align-items:start}
-.agenda__aside{position:sticky;top:110px;padding:28px;border-radius:var(--radius);color:#fff;overflow:hidden;isolation:isolate;background:var(--midnight)}
+.agenda__aside{position:sticky;top:110px;align-self:start;padding:28px;border-radius:var(--radius);color:#fff;overflow:hidden;isolation:isolate;background:var(--midnight)}
 .agenda__aside::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/bg-arc-dark.jpg) 78% center/cover no-repeat;opacity:.9}
 .agenda__day{font:700 76px/1 var(--ff-alt);color:#fff}
 .agenda__month{font:600 13px/1 var(--ff-head);letter-spacing:.26em;text-transform:uppercase;color:#cfe0ff;margin-top:8px}
