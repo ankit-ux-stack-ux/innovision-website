@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Innovision 26 · Kolkata · Adamas Tech</title>
+<meta name="description" content="Innovision 26 — where India’s business leaders shape what’s next. An Adamas Tech Consulting event in association with AWS &amp; Redington. The Calcutta Club, Kolkata · 17 December 2026 · 3:00 PM onwards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Montserrat+Alternates:wght@600;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!--
+  Innovision 26 event page. Edit src.html, then run `python3 build.py`
+  (it inlines the wordmark SVG into index.html).
+  Theme follows the Innovision Figma branding (file ZKdcwEwknsnOG7FF8QOcVm, page "Flex"):
+   - dark = "Luminous Blue Arc on Midnight" (stage / gate), light = "Luminous Blue Gradient Wave" (backdrops)
+   - INNOVISION | 26 Kolkata lockup, Montserrat / Montserrat Alternates / Sora, navy #1C4484, orange #DD700B
+  Content from "Innovision 26 — Event Page.html" (agenda, guests, Olli launch, venue, sponsors).
+  No registration (by invitation). Still placeholder: footer contact email/phone.
+-->
+<style>
+:root{
+  --navy:#1c4484;       /* Innovision navy */
+  --navy-2:#31537d;     /* secondary navy (labels) */
+  --v:#dd700b;          /* Innovision orange */
+  --v-2:#f08a2a;
+  --accent:#1f6fe0;     /* primary blue accent (light bg) */
+  --accent-2:#5aa8ff;   /* blue accent on dark bg */
+  --midnight:#020617;
+  --deep:#06103a;
+  --glow:#2f8bff;
+  --cyan:#5cc8ff;
+  --paper:#f2f7fe;
+  --white:#fff;
+  --text:#14213f;
+  --muted:#51607f;
+  --line:#d6e3f5;
+  --radius:18px;
+  --wrap:min(1200px, 100% - 40px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --ff-head:Montserrat,system-ui,sans-serif;
+  --ff-alt:"Montserrat Alternates",Montserrat,sans-serif;
+  --ff-body:Sora,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 16px/1.6 var(--ff-body);color:var(--text);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:var(--wrap);margin-inline:auto}
+h1,h2,h3{font-family:var(--ff-head);font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.eyebrow{display:inline-block;font:600 12px/1 var(--ff-head);letter-spacing:.28em;text-transform:uppercase;color:var(--navy-2)}
+.eyebrow--v{color:var(--accent)}
+.sec{position:relative;padding:clamp(72px,10vw,128px) 0;isolation:isolate}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(32px,5vw,56px)}
+.sec-head h2{font-size:clamp(30px,4.2vw,48px);margin-top:14px;max-width:18ch;color:var(--navy)}
+.sec-head h2 em,.accent{font-style:normal;color:var(--accent)}
+.is-dark .sec-head h2 em,.is-dark .accent{color:var(--accent-2)}
+.sec-head p{max-width:46ch;color:var(--muted);font-size:16px}
+
+/* ---- themes ---- */
+.is-dark{background:var(--midnight);color:#e7eeff}
+.is-dark .sec-head h2{color:#fff}
+.is-dark .sec-head p{color:#aebbdc}
+.is-dark .eyebrow{color:var(--cyan)}
+.is-dark .eyebrow--v{color:var(--cyan)}
+.bg-arc::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/bg-arc-dark.jpg) right center/cover no-repeat}
+.bg-arc--flip::before{--fx:-1;transform:scaleX(-1)}
+.bg-arc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(2,6,23,.85),rgba(2,6,23,.35) 55%,rgba(2,6,23,.1))}
+.bg-arc--flip::after{background:linear-gradient(270deg,rgba(2,6,23,.85),rgba(2,6,23,.35) 55%,rgba(2,6,23,.1))}
+.is-light{background:var(--white)}
+.is-soft{background:var(--paper)}
+
+/* ---- lockup: INNOVISION | 26 Kolkata ---- */
+.lockup{--h:1em;display:inline-flex;align-items:center;gap:calc(var(--h)*.28);color:var(--navy)}
+.lockup__mark{display:block;height:var(--h);width:auto}
+.lockup__mark svg{height:100%;width:auto}
+.lockup__div{width:max(1.5px,calc(var(--h)*.025));height:calc(var(--h)*1.18);background:currentColor;opacity:.9}
+.lockup__yr{display:grid;line-height:.86;font-family:var(--ff-alt);color:var(--text)}
+.lockup__yr b{font-weight:700;font-size:calc(var(--h)*.92);color:var(--v);letter-spacing:-.02em}
+.lockup__yr small{font-weight:600;font-size:calc(var(--h)*.27);margin-top:calc(var(--h)*.08);color:currentColor}
+.is-dark .lockup,.lockup--white{color:#fff}
+.is-dark .lockup__yr,.lockup--white .lockup__yr{color:#fff}
+
+/* ---- buttons ---- */
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font:600 15px/1 var(--ff-head);letter-spacing:.01em;white-space:nowrap;border:0;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
+.btn svg{width:18px;height:18px;transition:transform .25s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn--v{background:linear-gradient(180deg,#3d86f2,#1c5bc8);color:#fff;box-shadow:0 12px 30px -12px rgba(31,111,224,.85),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn--v:hover{transform:translateY(-2px)}
+.btn--ghost{color:#fff;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);backdrop-filter:blur(10px)}
+.btn--ghost:hover{background:rgba(255,255,255,.14)}
+.btn--navy{background:var(--navy);color:#fff}
+.btn--navy:hover{background:#163a73;transform:translateY(-2px)}
+.btn--line{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1px #b4c8e8}
+.btn--line:hover{background:var(--paper)}
+
+
+/* ---- nav ---- */
+.nav{position:fixed;inset:16px 0 auto;z-index:50;pointer-events:none}
+.nav__bar{pointer-events:auto;width:var(--wrap);margin:auto;display:flex;align-items:center;gap:24px;height:64px;padding:0 10px 0 24px;border-radius:999px;background:rgba(4,10,40,.55);backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 20px 40px -24px rgba(0,0,0,.6);transition:background .3s,box-shadow .3s}
+.nav.on-light .nav__bar{background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px var(--line),0 18px 40px -24px rgba(20,33,63,.35)}
+.nav__logo .lockup{font-size:24px;color:#fff;transition:color .3s}
+.nav__logo .lockup__yr b{font-size:21px}
+.nav__logo .lockup__yr small{font-size:9px;margin-top:2px;letter-spacing:.02em}
+.nav__logo .lockup__yr{color:#fff}
+.nav.on-light .nav__logo .lockup{color:var(--navy)}
+.nav.on-light .nav__logo .lockup__yr{color:var(--text)}
+.nav__links{display:flex;gap:4px;margin-left:auto;list-style:none}
+.nav__links a{display:block;padding:10px 14px;border-radius:999px;font:500 14px/1 var(--ff-head);color:rgba(255,255,255,.85);transition:background .2s,color .2s}
+.nav__links a:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav.on-light .nav__links a{color:var(--muted)}
+.nav.on-light .nav__links a:hover{background:var(--paper);color:var(--text)}
+.nav .btn{height:44px;padding:0 18px;font-size:14px}
+@media (max-width:900px){.nav__links{display:none}.nav .btn{margin-left:auto}.nav__bar{height:58px;padding-left:18px}.nav__logo .lockup{font-size:19px}.nav__logo .lockup__yr b{font-size:17px}.nav__logo .lockup__yr small{font-size:8px}}
+
+/* ---- hero (dark · stage branding) ---- */
+.hero{position:relative;isolation:isolate;min-height:100svh;display:grid;align-items:center;padding:130px 0 64px;overflow:hidden}
+.hero.bg-arc::before{--fx:-1;transform:scaleX(-1);background-position:28% 40%}
+.hero.bg-arc::after{background:linear-gradient(90deg,rgba(2,6,23,.82),rgba(2,6,23,.3) 48%,transparent 75%),linear-gradient(0deg,rgba(2,6,23,.55),transparent 30%)}
+.hero__glow{position:absolute;inset:auto auto -30% -10%;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(circle,rgba(47,139,255,.35),transparent 60%);z-index:-1;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  .hero.bg-arc::before{animation:drift 18s ease-in-out infinite alternate}
+}
+@keyframes drift{from{transform:scaleX(var(--fx,1)) scale(1.03)}to{transform:scaleX(var(--fx,1)) scale(1.09) translateX(-2%)}}
+.hero__grid{display:grid;grid-template-columns:1.3fr .85fr;gap:56px;align-items:center}
+.hero__host{display:flex;align-items:center;gap:14px;font:500 13px/1 var(--ff-body);color:#a9b8dc}
+.hero__host img{height:40px;width:auto}
+.hero h1{margin-top:34px;font-size:clamp(34px,6.2vw,84px)}
+.hero h1 .lockup{--h:1em}
+.hero__edition{margin-top:26px;display:flex;align-items:center;gap:18px;font:600 clamp(13px,1.5vw,20px)/1 var(--ff-head);letter-spacing:.34em;text-transform:uppercase;color:#cfe0ff}
+.hero__edition::before{content:"";width:48px;height:2px;background:var(--cyan)}
+.hero__lead{margin-top:24px;max-width:46ch;font-size:17px;color:#c4d1ee;font-weight:300}
+.hero__lead b{font-weight:600;color:#fff}
+.hero__cta{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+.hero__assoc{margin-top:44px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.hero__assoc span{font:400 13px/1 var(--ff-body);color:#9fb0d8}
+.hero__assoc .logos{display:flex;align-items:center;gap:20px}
+.hero__assoc .logos i{width:1px;height:28px;background:rgba(255,255,255,.35)}
+.hero__assoc img{height:26px;width:auto}
+.hero__assoc img.aws{height:30px}
+.ticket{border-radius:22px;padding:28px;background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.03));backdrop-filter:blur(22px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 40px 80px -40px rgba(0,0,0,.85)}
+.ticket__row{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px dashed rgba(255,255,255,.18)}
+.ticket__row:first-child{padding-top:0}
+.ticket__row:last-of-type{border-bottom:0}
+.ticket__ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(47,139,255,.22);color:#a8cdff}
+.ticket__ico svg{width:20px;height:20px}
+.ticket__k{font:600 11px/1 var(--ff-head);letter-spacing:.2em;text-transform:uppercase;color:#8fa2cf}
+.ticket__v{margin-top:6px;font:600 18px/1.3 var(--ff-head);color:#fff}
+.ticket__v small{display:block;font:400 13px/1.4 var(--ff-body);color:#b6c3e4;margin-top:3px}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14)}
+.count div{text-align:center;padding:12px 4px;border-radius:12px;background:rgba(0,0,0,.3)}
+.count b{display:block;font:700 26px/1 var(--ff-alt);color:#fff;font-variant-numeric:tabular-nums}
+.count span{display:block;margin-top:6px;font:600 10px/1 var(--ff-head);letter-spacing:.16em;text-transform:uppercase;color:#8fa2cf}
+@media (max-width:980px){.hero__grid{grid-template-columns:1fr;gap:40px}}
+
+/* ---- theme / about (light · selfie backdrop) ---- */
+.about__grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,5vw,72px);align-items:end}
+.about__copy h2{font-size:clamp(32px,4.4vw,54px);color:var(--navy);margin-top:16px;font-weight:500;line-height:1.1}
+.about__copy h2 b{font-weight:700;color:var(--accent)}
+.about__copy p{color:var(--muted);max-width:58ch;font-size:16.5px}
+.stats{margin-top:clamp(40px,6vw,64px);display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{padding:22px 20px;border-radius:var(--radius);background:rgba(255,255,255,.75);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px var(--line),0 20px 40px -30px rgba(28,68,132,.45)}
+.stat b{display:block;font:700 clamp(30px,3.4vw,42px)/1 var(--ff-alt);color:var(--navy)}
+.stat b em{font-style:normal;color:var(--accent)}
+.stat span{display:block;margin-top:10px;font-size:14px;color:var(--muted);line-height:1.4}
+@media (max-width:900px){.about__grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+/* ---- agenda (light) ---- */
+.agenda__wrap{display:grid;grid-template-columns:290px 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.agenda__aside{position:sticky;top:110px;padding:28px;border-radius:var(--radius);color:#fff;overflow:hidden;isolation:isolate;background:var(--midnight)}
+.agenda__aside::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/bg-arc-dark.jpg) 78% center/cover no-repeat;opacity:.9}
+.agenda__day{font:700 76px/1 var(--ff-alt);color:#fff}
+.agenda__month{font:600 13px/1 var(--ff-head);letter-spacing:.26em;text-transform:uppercase;color:#cfe0ff;margin-top:8px}
+.agenda__aside p{margin-top:22px;font-size:14px;color:#cbd8f5;line-height:1.55}
+.agenda__aside .btn{margin-top:22px;height:46px;background:#fff;color:var(--navy);width:100%;justify-content:center}
+.timeline{list-style:none;position:relative}
+.timeline::before{content:"";position:absolute;left:104px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--glow),var(--line))}
+.slot{position:relative;display:grid;grid-template-columns:104px 1fr;gap:0 36px;padding:0 0 14px}
+.slot__time{padding-top:22px;padding-right:22px;text-align:right;font:700 16px/1 var(--ff-alt);color:var(--navy);font-variant-numeric:tabular-nums}
+.slot__time small{display:block;margin-top:6px;font:600 11px/1 var(--ff-head);letter-spacing:.1em;color:var(--muted)}
+.slot::before{content:"";position:absolute;left:98px;top:22px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px var(--glow)}
+.slot--v::before{background:var(--accent);box-shadow:inset 0 0 0 3px var(--accent),0 0 0 4px rgba(31,111,224,.15)}
+.slot__card{padding:20px 22px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 18px 36px -30px rgba(28,68,132,.5);transition:transform .25s var(--ease),box-shadow .25s}
+.slot__card:hover{transform:translateX(4px)}
+.slot__tag{display:inline-block;padding:5px 10px;border-radius:999px;font:600 10px/1 var(--ff-head);letter-spacing:.14em;text-transform:uppercase;background:var(--paper);color:var(--navy)}
+.slot--v .slot__tag{background:var(--accent);color:#fff}
+.slot__card h3{margin-top:10px;font-size:19px;color:var(--text)}
+.slot__card p{margin-top:6px;color:var(--muted);font-size:14.5px}
+.slot__who{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--text)}
+.slot__who i{flex:none;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#c9dbff,#e9f1ff);display:grid;place-items:center;font:700 11px/1 var(--ff-head);font-style:normal;color:var(--navy)}
+@media (max-width:900px){.agenda__wrap{grid-template-columns:1fr}.agenda__aside{position:relative;top:auto}}
+@media (max-width:560px){
+  .timeline::before{left:7px}
+  .slot{grid-template-columns:1fr;padding-left:30px}
+  .slot::before{left:0;top:4px}
+  .slot__time{text-align:left;padding:2px 0 10px;display:flex;gap:8px;align-items:baseline}
+  .slot__time small{margin:0}
+}
+
+/* ---- guests (light) ---- */
+.guest-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.guest{grid-column:span 3;position:relative;padding:14px 14px 20px;border-radius:var(--radius);background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s var(--ease),box-shadow .3s}
+.guest:nth-last-child(-n+3){grid-column:span 4}
+.guest:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px #bcd0ee,0 26px 50px -34px rgba(28,68,132,.55)}
+.guest__ph{position:relative;aspect-ratio:4/4.4;border-radius:12px;overflow:hidden;background:#dfe8f6}
+.guest:nth-last-child(-n+3) .guest__ph{aspect-ratio:4/3.6}
+.guest__ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(2,6,23,.3),transparent 45%)}
+.guest__role{position:absolute;top:24px;left:24px;z-index:3;padding:6px 10px;border-radius:999px;font:600 10px/1 var(--ff-head);letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.92);color:var(--navy)}
+.guest__role--v{background:var(--navy);color:#fff}
+.guest h3{margin:16px 6px 0;font-size:17px;color:var(--text)}
+.guest p{margin:4px 6px 0;font-size:13.5px;color:var(--muted);line-height:1.45}
+/* Guest of Honour: 2x the size, dark card */
+.guest--hero{grid-column:span 6;grid-row:span 2;display:flex;flex-direction:column;padding:16px;background:var(--midnight);box-shadow:0 40px 80px -50px rgba(2,6,23,.8);overflow:hidden;isolation:isolate}
+.guest--hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/bg-arc-dark.jpg) 70% center/cover;opacity:.55}
+.guest--hero .guest__ph{flex:1;aspect-ratio:auto;min-height:320px}
+.guest--hero .guest__ph img{object-position:center 18%}
+.guest--hero .guest__body{position:relative;padding:22px 10px 6px}
+.guest--hero .guest__role{position:static;display:inline-block;background:var(--accent);color:#fff}
+.guest--hero h3{margin:12px 0 0;font-size:clamp(26px,3vw,36px);color:#fff}
+.guest--hero p{margin:6px 0 0;font-size:15px;color:#b9c6e6}
+.guest__slot{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:#dbe4fb}
+.guest__slot b{font:700 15px/1 var(--ff-alt);color:var(--cyan)}
+@media (max-width:1020px){.guest-grid{grid-template-columns:repeat(6,1fr)}.guest,.guest:nth-last-child(-n+3){grid-column:span 2}.guest:nth-last-child(-n+3) .guest__ph{aspect-ratio:4/4.4}.guest--hero{grid-column:span 6;grid-row:auto}.guest--hero .guest__ph{aspect-ratio:16/10;flex:none;min-height:0}}
+@media (max-width:640px){.guest-grid{grid-template-columns:repeat(2,1fr);gap:12px}.guest,.guest:nth-last-child(-n+3){grid-column:span 1}.guest--hero{grid-column:span 2}.guest--hero .guest__ph{aspect-ratio:4/4.2}.guest:last-child{grid-column:span 2}.guest:last-child .guest__ph{aspect-ratio:16/10}}
+@media (max-width:420px){.guest{padding:10px 10px 16px}.guest__role{top:18px;left:18px;font-size:9px}.guest h3{font-size:15px}}
+
+/* ---- showcase (dark · stage) ---- */
+.showcase{overflow:hidden}
+.prod-tabs{display:flex;gap:8px;padding:6px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);width:max-content;max-width:100%;overflow-x:auto;margin-bottom:28px;backdrop-filter:blur(10px)}
+.prod-tabs button{height:44px;padding:0 22px;border:0;border-radius:999px;background:transparent;color:#b6c3e4;font:600 15px/1 var(--ff-head);letter-spacing:.04em;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
+.prod-tabs button[aria-selected="true"]{background:#fff;color:var(--navy)}
+.prod{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,4vw,56px);align-items:center;padding:clamp(24px,4vw,44px);border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.02));backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.prod[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.prod{animation:rise .5s var(--ease)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.prod__kicker{display:flex;align-items:center;gap:10px;font:600 12px/1 var(--ff-head);letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+.prod__kicker span{padding:6px 10px;border-radius:999px;background:rgba(90,168,255,.18);color:#bcdcff;letter-spacing:.08em}
+.prod h3{margin-top:16px;font-size:clamp(34px,4.2vw,52px);color:#fff;letter-spacing:.02em}
+.prod__lead{margin-top:14px;font-size:17px;font-weight:300;color:#c7d3f1;max-width:46ch}
+.prod ul{list-style:none;margin-top:24px;display:grid;gap:12px}
+.prod li{display:flex;gap:12px;align-items:flex-start;color:#dde6fb;font-size:14.5px}
+.prod li svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--cyan)}
+.prod__meta{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.prod__slot{font-size:14px;color:#9fb0d8}
+.prod__slot b{color:#fff;font-weight:600}
+.prod__vis{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#0a1230;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.prod__vis svg{position:absolute;inset:0;width:100%;height:100%}
+.prod__vis-label{position:absolute;left:16px;bottom:14px;font:500 10px/1 var(--ff-head);letter-spacing:.16em;text-transform:uppercase;color:#7083b0}
+.prod__on{margin-top:22px;display:inline-flex;align-items:center;gap:12px;padding:10px 16px;border-radius:14px;background:#fff;font:500 13px/1 var(--ff-body);color:var(--muted)}
+.prod__on img{height:24px;width:auto}
+.prod__duo{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prod__duo div{padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.prod__duo b{display:block;font:700 17px/1.2 var(--ff-head);color:#fff}
+.prod__duo span{display:block;margin-top:8px;font-size:13.5px;line-height:1.55;color:#c7d3f1}
+.prod__vis--img{background:#f3f6ff}
+.prod__vis--img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% center}
+.slot__link{color:var(--accent);font-weight:600;white-space:nowrap}
+.slot__link:hover{text-decoration:underline}
+.guest__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;transition:transform .5s var(--ease)}
+.guest:hover .guest__ph img{transform:scale(1.04)}
+.partners__row--spons + .partners__row--spons{margin-top:28px}
+.partners__row--spons img.tall{height:clamp(48px,6vw,70px)}
+@media (max-width:900px){.prod{grid-template-columns:1fr}.prod__vis{order:-1}}
+@media (max-width:520px){.prod__duo{grid-template-columns:1fr}.prod-tabs{width:100%}.prod-tabs button{flex:1;padding:0 10px;font-size:13.5px}}
+
+/* ---- partners & sponsors (light · clients logo board) ---- */
+.partners{text-align:center}
+.partners .lockup{font-size:clamp(28px,4vw,52px)}
+.partners__group{margin-top:clamp(36px,5vw,56px)}
+.partners__label{font:600 13px/1 var(--ff-head);letter-spacing:.3em;text-transform:uppercase;color:var(--text)}
+.partners__row{margin-top:24px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px clamp(28px,5vw,64px)}
+.partners__row i{width:1px;height:56px;background:#b9c8de}
+.partners__row img{width:auto;transition:transform .3s var(--ease)}
+.partners__row img:hover{transform:scale(1.04)}
+.partners__row--main img{height:clamp(44px,6vw,68px)}
+.partners__row--main img.aws{height:clamp(46px,6.2vw,72px)}
+.partners__row--spons img{height:clamp(34px,4.4vw,52px)}
+.partners__row--spons img.macaws{height:clamp(52px,6.4vw,76px)}
+@media (max-width:520px){.partners__row i{display:none}}
+
+/* ---- venue (light) ---- */
+.venue__grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px}
+.venue__photo{position:relative;grid-column:1/-1;margin:0;aspect-ratio:21/8;border-radius:var(--radius);overflow:hidden;background:#dfe8f6}
+.venue__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;transition:transform 1.2s var(--ease)}
+.venue__photo:hover img{transform:scale(1.03)}
+.venue__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,16,58,.78),rgba(6,16,58,.1) 45%,transparent 70%),linear-gradient(180deg,rgba(28,68,132,.18),transparent 30%)}
+.venue__photo figcaption{position:absolute;left:clamp(18px,3vw,32px);bottom:clamp(16px,2.6vw,28px);z-index:1;color:#cfdcf7;font:500 13px/1.4 var(--ff-body)}
+.venue__photo figcaption span{display:block;font:700 clamp(22px,2.4vw,30px)/1.15 var(--ff-head);color:#fff;margin-bottom:4px}
+.venue__info{padding:clamp(22px,2.6vw,32px);border-radius:var(--radius);background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.venue__info dl{display:grid;gap:18px}
+.venue__info dt{font:600 11px/1 var(--ff-head);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.venue__info dd{margin-top:6px;font:600 18px/1.35 var(--ff-head);color:var(--navy)}
+.venue__info dd small{display:block;font:400 14px/1.5 var(--ff-body);color:var(--muted);margin-top:3px}
+.venue__actions{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
+.venue__actions .btn{height:46px;padding:0 20px;font-size:14px}
+.venue__map{position:relative;min-height:300px;border-radius:var(--radius);overflow:hidden;background:#dfe8f6;box-shadow:inset 0 0 0 1px var(--line)}
+.venue__map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.85)}
+.venue__coords{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.95);box-shadow:0 8px 20px -10px rgba(6,16,58,.5);font:600 12px/1 var(--ff-head);color:var(--navy)}
+.venue__coords svg{width:16px;height:16px;color:var(--accent)}
+@media (max-width:900px){.venue__grid{grid-template-columns:1fr}.venue__photo{aspect-ratio:16/9}.venue__map{min-height:260px}}
+
+/* ---- footer ---- */
+.foot{background:var(--midnight);color:#8fa0c8;padding:56px 0 36px}
+.foot__top{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.08)}
+.foot__brand{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
+.foot__brand .lockup{font-size:26px}
+.foot__brand .sep{width:1px;height:36px;background:rgba(255,255,255,.18)}
+.foot__brand img{height:38px;width:auto}
+.foot__links{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;font:500 14px/1.6 var(--ff-head)}
+.foot__links a:hover{color:#fff}
+.foot__bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:24px;font-size:13px}
+
+/* reveal */
+@media (prefers-reduced-motion:no-preference){
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:8px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity=".35"/><path d="m8 12.5 2.6 2.5L16 9.5"/></g></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="8.5" r="4.5"/><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="nav__bar">
+    <a class="nav__logo" href="#top" aria-label="Innovision 26 home">
+      <span class="lockup"><span class="lockup__mark">{{WORDMARK}}</span><span class="lockup__div"></span><span class="lockup__yr"><b>26</b><small>Kolkata</small></span></span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="#agenda">Agenda</a></li>
+      <li><a href="#guests">Guests</a></li>
+      <li><a href="#showcase">Showcase</a></li>
+      <li><a href="#partners">Partners</a></li>
+      <li><a href="#venue">Venue</a></li>
+    </ul>
+    <a class="btn btn--v" href="https://www.google.com/maps/search/?api=1&amp;query=22.5411,88.3464" target="_blank" rel="noopener">Get directions<svg><use href="#i-arrow"/></svg></a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO · dark (stage branding) -->
+<section class="hero is-dark bg-arc" data-theme="dark">
+  <span class="hero__glow" aria-hidden="true"></span>
+  <div class="wrap hero__grid">
+    <div>
+      <div class="hero__host"><img src="assets/adamas-white.png" alt="Adamas Tech Consulting"></div>
+      <h1>
+        <span class="lockup"><span class="lockup__mark">{{WORDMARK}}</span><span class="lockup__div"></span><span class="lockup__yr"><b>26</b><small>Kolkata</small></span></span>
+        <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Innovision 26 Kolkata</span>
+      </h1>
+      <p class="hero__edition">The Future Edition</p>
+      <p class="hero__lead"><b>Where India’s business leaders shape what’s next.</b> An evening of keynotes, panels, the launch of Arivoo’s AI agent Olli and a fireside chat with Sourav Ganguly.</p>
+      <div class="hero__cta">
+        <a class="btn btn--v" href="#agenda">View agenda<svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost" href="https://www.youtube.com/watch?v=_AM9PoOkrWY" target="_blank" rel="noopener">Watch the Olli launch video</a>
+      </div>
+      <div class="hero__assoc">
+        <span>In association with</span>
+        <div class="logos"><img src="assets/redington-white.png" alt="Redington"><i></i><img class="aws" src="assets/aws-white.svg" alt="AWS"></div>
+      </div>
+    </div>
+    <aside class="ticket" aria-label="Event details">
+      <div class="ticket__row">
+        <span class="ticket__ico"><svg><use href="#i-cal"/></svg></span>
+        <div><div class="ticket__k">Date</div><div class="ticket__v">17 December 2026<small>Thursday</small></div></div>
+      </div>
+      <div class="ticket__row">
+        <span class="ticket__ico"><svg><use href="#i-clock"/></svg></span>
+        <div><div class="ticket__k">Time</div><div class="ticket__v">3:00 PM onwards<small>Followed by networking &amp; cocktail dinner</small></div></div>
+      </div>
+      <div class="ticket__row">
+        <span class="ticket__ico"><svg><use href="#i-pin"/></svg></span>
+        <div><div class="ticket__k">Venue</div><div class="ticket__v">The Calcutta Club<small>Kolkata</small></div></div>
+      </div>
+      <div class="count" id="count" aria-live="polite">
+        <div><b data-u="d">00</b><span>Days</span></div>
+        <div><b data-u="h">00</b><span>Hours</span></div>
+        <div><b data-u="m">00</b><span>Mins</span></div>
+        <div><b data-u="s">00</b><span>Secs</span></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ABOUT · light (selfie backdrop) -->
+<section class="about sec is-light" data-theme="light">
+  <div class="wrap">
+    <div class="about__grid">
+      <div class="about__copy rv">
+        <span class="eyebrow eyebrow--v">About Innovision 26</span>
+        <h2>Leading beyond the <b>algorithm.</b></h2>
+      </div>
+      <div class="about__copy rv">
+        <p>Innovision 26 is Adamas Tech Consulting’s flagship technology evening in Kolkata, bringing together CTOs, CIOs and business heads to explore how artificial intelligence is reshaping industry. Held in association with AWS and Redington, the evening features keynote addresses, sponsor and industry panels, the launch of the Arivoo LMS AI agent Olli, and a fireside chat with Sourav Ganguly — closing with award presentations and a networking dinner.</p>
+      </div>
+    </div>
+    <div class="stats rv">
+      <div class="stat"><b>3</b><span>Keynote addresses</span></div>
+      <div class="stat"><b>2</b><span>Panel discussions</span></div>
+      <div class="stat"><b>1</b><span>Fireside chat</span></div>
+      <div class="stat"><b>1</b><span>AI launch — Olli</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDA · light -->
+<section class="agenda sec is-soft" id="agenda" data-theme="light">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">Agenda</span><h2>One evening, <em>end to end.</em></h2></div>
+      <p>17 December 2026 · The Calcutta Club, Kolkata. From welcome drinks at 3:00 PM to a networking and cocktail dinner.</p>
+    </div>
+    <div class="agenda__wrap">
+      <aside class="agenda__aside rv">
+        <div class="agenda__day">17</div>
+        <div class="agenda__month">December · Thursday</div>
+        <p>The Calcutta Club, Kolkata. Arrival and welcome drinks from 3:00 PM; the programme opens at 4:05 PM.</p>
+        <a class="btn" href="#" data-ics>Add to calendar<svg><use href="#i-cal"/></svg></a>
+      </aside>
+      <ol class="timeline">
+        <li class="slot rv"><div class="slot__time">3:00<small>PM</small></div><div class="slot__card"><span class="slot__tag">Welcome</span><h3>Arrival &amp; welcome drinks</h3></div></li>
+        <li class="slot rv"><div class="slot__time">4:05<small>PM</small></div><div class="slot__card"><span class="slot__tag">Opening</span><h3>Welcome address</h3><div class="slot__who"><i>RR</i>Rajat Subhra Roy · Managing Director, Adamas Tech Consulting</div></div></li>
+        <li class="slot rv"><div class="slot__time">4:25<small>PM</small></div><div class="slot__card"><span class="slot__tag">Keynote address 1</span><h3>Keynote by Redington</h3><div class="slot__who"><i>AB</i>Abhishek Barua · Associate VP &amp; AWS Business Head, Redington Limited</div></div></li>
+        <li class="slot rv"><div class="slot__time">4:40<small>PM</small></div><div class="slot__card"><span class="slot__tag">Sponsor panel</span><h3>Sponsor panel with ITC, Trend Micro &amp; Arodek</h3><div class="slot__who"><i>SR</i>Moderated by Saumya Subhra Roy · MD, Adamas Tech Consulting</div></div></li>
+        <li class="slot rv"><div class="slot__time">5:00<small>PM</small></div><div class="slot__card"><span class="slot__tag">Address</span><h3>Chairman’s address</h3><div class="slot__who"><i>SR</i>Prof. (Dr.) Samit Ray · Chairman, Rice Adamas Group</div></div></li>
+        <li class="slot rv"><div class="slot__time">5:10<small>PM</small></div><div class="slot__card"><span class="slot__tag">Keynote address 2</span><h3>“AI Everywhere — For Every Indian”</h3><div class="slot__who"><i>BD</i>Biswajit Das · Head, Data &amp; AI, AWS</div></div></li>
+        <li class="slot rv"><div class="slot__time">6:00<small>PM</small></div><div class="slot__card"><span class="slot__tag">Panel discussion</span><h3>Industry panel</h3><p>Sachin Tayal (MD, Protiviti), Meer Afsar Ali (Media Personality) and Aman Kumar Gupta (CBO, Vedant Fashions / Manyavar-Mohey).</p><div class="slot__who"><i>KC</i>Moderated by Koushik Chatterjee · CEO, Adamas Tech Consulting</div></div></li>
+        <li class="slot rv"><div class="slot__time">7:00<small>PM</small></div><div class="slot__card"><span class="slot__tag">Keynote address 3</span><h3>Keynote by Salesforce</h3><div class="slot__who"><i>AB</i>Arundhati Bhattacharya · President &amp; CEO, Salesforce South Asia</div></div></li>
+        <li class="slot slot--v rv"><div class="slot__time">7:15<small>PM</small></div><div class="slot__card"><span class="slot__tag">LMS launch</span><h3>Arivoo LMS &amp; Olli</h3><p>Live launch of the Arivoo AI agent. <a class="slot__link" href="https://www.youtube.com/watch?v=_AM9PoOkrWY" target="_blank" rel="noopener">Watch the launch video →</a></p><div class="slot__who"><i>RS</i>Rajat Subhra Roy &amp; Samit Deb</div></div></li>
+        <li class="slot slot--v rv"><div class="slot__time">7:25<small>PM</small></div><div class="slot__card"><span class="slot__tag">Fireside chat</span><h3>Sourav Ganguly in conversation</h3><div class="slot__who"><i>AA</i>with Amit Anshu · GM &amp; Segment Leader, AWS</div></div></li>
+        <li class="slot rv"><div class="slot__time">7:50<small>PM</small></div><div class="slot__card"><span class="slot__tag">Special moment</span><h3>Gifting of signed cricket bats</h3><p>Sourav Ganguly presents signed bats to AWS &amp; Redington.</p></div></li>
+        <li class="slot rv"><div class="slot__time">8:10<small>PM</small></div><div class="slot__card"><span class="slot__tag">Closing</span><h3>Closing words</h3><div class="slot__who"><i>KC</i>Koushik Chatterjee · CEO, Adamas Tech Consulting</div></div></li>
+        <li class="slot slot--v rv"><div class="slot__time">8:15<small>PM</small></div><div class="slot__card"><span class="slot__tag">Onwards</span><h3>Networking &amp; cocktail dinner</h3></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- GUESTS · light (order as given by the client; Guest of Honour featured) -->
+<section class="guests sec is-light" id="guests" data-theme="light">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">Our guests</span><h2>Who you’ll <em>meet.</em></h2></div>
+      <p>The speakers, panellists and guest of honour joining us at Innovision 26.</p>
+    </div>
+    <div class="guest-grid" id="guestGrid">
+      <article class="guest guest--hero rv">
+        <div class="guest__ph"><img src="assets/guests/sourav-ganguly.jpg" alt="Sourav Ganguly"></div>
+        <div class="guest__body">
+          <span class="guest__role guest__role--v">Guest of honour</span>
+          <h3>Sourav Ganguly</h3>
+          <p>Guest of Honour · Fireside Chat</p>
+          <div class="guest__slot"><b>7:25 PM</b><span>Fireside chat with Amit Anshu, GM &amp; Segment Leader, AWS</span></div>
+        </div>
+      </article>
+      <article class="guest rv"><span class="guest__role">Keynote</span><div class="guest__ph"><img src="assets/guests/arundhati-bhattacharya.jpg" alt="Arundhati Bhattacharya" loading="lazy"></div><h3>Arundhati Bhattacharya</h3><p>President &amp; CEO, Salesforce South Asia</p></article>
+      <article class="guest rv"><span class="guest__role">Keynote</span><div class="guest__ph"><img src="assets/guests/biswajit-das.jpg" alt="Biswajit Das" loading="lazy"></div><h3>Biswajit Das</h3><p>Head, Data &amp; AI, AWS</p></article>
+      <article class="guest rv"><span class="guest__role">Panellist</span><div class="guest__ph"><img src="assets/guests/meer-afsar-ali.jpg" alt="Meer Afsar Ali" loading="lazy"></div><h3>Meer Afsar Ali</h3><p>Media Personality</p></article>
+      <article class="guest rv"><span class="guest__role">Panellist</span><div class="guest__ph"><img src="assets/guests/aman-kumar-gupta.jpg" alt="Aman Kumar Gupta" loading="lazy"></div><h3>Aman Kumar Gupta</h3><p>CBO, Vedant Fashions Ltd / Manyavar-Mohey</p></article>
+      <article class="guest rv"><span class="guest__role">Fireside chat</span><div class="guest__ph"><img src="assets/guests/amit-anshu.jpg" alt="Amit Anshu" loading="lazy"></div><h3>Amit Anshu</h3><p>GM &amp; Segment Leader, AWS</p></article>
+      <article class="guest rv"><span class="guest__role">Panellist</span><div class="guest__ph"><img src="assets/guests/sachin-tayal.jpg" alt="Sachin Tayal" loading="lazy"></div><h3>Sachin Tayal</h3><p>MD, Protiviti</p></article>
+      <article class="guest rv"><span class="guest__role">Keynote</span><div class="guest__ph"><img src="assets/guests/abhishek-barua.jpg" alt="Abhishek Barua" loading="lazy"></div><h3>Abhishek Barua</h3><p>Associate VP &amp; AWS Business Head, Redington</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE · dark (stage) -->
+<section class="showcase sec is-dark bg-arc" id="showcase" data-theme="dark">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">Launching tonight</span><h2>Say hello to <span class="accent">Olli.</span></h2></div>
+      <p>The Arivoo LMS AI agent launches live on stage — and AIR-MIND and A-EYE are on show through the evening.</p>
+    </div>
+    <div class="prod-tabs" role="tablist" aria-label="Products">
+      <button role="tab" aria-selected="true" aria-controls="p-arivoo" id="t-arivoo">Arivoo · Olli</button>
+      <button role="tab" aria-selected="false" aria-controls="p-airmind" id="t-airmind">AIR-MIND</button>
+      <button role="tab" aria-selected="false" aria-controls="p-aeye" id="t-aeye">A-EYE</button>
+    </div>
+
+    <article class="prod" role="tabpanel" id="p-arivoo" aria-labelledby="t-arivoo">
+      <div>
+        <div class="prod__kicker">Launching tonight <span>7:15 PM</span></div>
+        <h3>Say hello to Olli</h3>
+        <p class="prod__lead">The Arivoo Learning Management System introduces its AI agent, live on stage.</p>
+        <div class="prod__on">Your AI agent on <img src="assets/arivoo.png" alt="Arivoo"></div>
+        <div class="prod__duo">
+          <div><b>AI Tutor</b><span>Clears doubts from your courses · Explains topics step by step · Quick notes for revision</span></div>
+          <div><b>Career Guide</b><span>Jobs matched to your profile · Why each job fits you · Resume &amp; interview prep</span></div>
+        </div>
+        <div class="prod__meta"><a class="btn btn--v" href="https://www.youtube.com/watch?v=_AM9PoOkrWY" target="_blank" rel="noopener">Watch the launch video<svg><use href="#i-arrow"/></svg></a><span class="prod__slot">Powered by <b>AWS</b> · LMS launch at <b>7:15 PM</b></span></div>
+      </div>
+      <div class="prod__vis prod__vis--img">
+        <img src="assets/olli.jpg" alt="Olli, the Arivoo AI agent mascot, saying “Hoo! Ask me anything.”">
+      </div>
+    </article>
+
+    <article class="prod" role="tabpanel" id="p-airmind" aria-labelledby="t-airmind" hidden>
+      <div>
+        <div class="prod__kicker">Enterprise AI <span>Live demo</span></div>
+        <h3>AIR-MIND</h3>
+        <p class="prod__lead">Brings data from across your business into one AI-native view, so leaders can ask questions in plain language and act on trusted insights.</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Connects ERP, CRM, finance and operations data in one place</li>
+          <li><svg><use href="#i-check"/></svg>Ask in plain English — get answers, charts and the source behind them</li>
+          <li><svg><use href="#i-check"/></svg>Role-based access and governance built in from day one</li>
+        </ul>
+        <div class="prod__meta"><span class="prod__slot">On show through <b>the evening</b></span></div>
+      </div>
+      <div class="prod__vis" aria-hidden="true">
+        <svg viewBox="0 0 400 300">
+          <rect x="24" y="24" width="352" height="252" rx="14" fill="#101c45"/>
+          <rect x="44" y="44" width="230" height="34" rx="17" fill="#1c2c63"/>
+          <text x="62" y="66" font-family="Sora" font-size="11" fill="#c7d3f1">Which region grew fastest this quarter?</text>
+          <rect x="72" y="92" width="284" height="164" rx="12" fill="#16255a"/>
+          <circle cx="92" cy="112" r="8" fill="#2f8bff"/>
+          <text x="108" y="116" font-family="Sora" font-size="10" fill="#9fb0d8">East grew 18% — led by Kolkata</text>
+          <polyline points="92,226 132,212 172,216 212,190 252,178 292,150 332,128" fill="none" stroke="#5cc8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="92,236 132,230 172,232 212,222 252,220 292,212 332,206" fill="none" stroke="#3b4c84" stroke-width="2" stroke-dasharray="4 4"/>
+          <circle cx="332" cy="128" r="5" fill="#dd700b"/>
+          <g fill="#2a3b72"><rect x="92" y="136" width="70" height="6" rx="3"/><rect x="92" y="148" width="48" height="6" rx="3"/></g>
+        </svg>
+        <span class="prod__vis-label">Illustrative preview</span>
+      </div>
+    </article>
+
+    <article class="prod" role="tabpanel" id="p-aeye" aria-labelledby="t-aeye" hidden>
+      <div>
+        <div class="prod__kicker">Video intelligence <span>Live demo</span></div>
+        <h3>A-EYE</h3>
+        <p class="prod__lead">Turns live camera feeds into real-time alerts and searchable video insights, helping teams spot and respond to incidents faster.</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Works with the CCTV cameras you already have</li>
+          <li><svg><use href="#i-check"/></svg>Real-time alerts for safety, intrusion and crowd events</li>
+          <li><svg><use href="#i-check"/></svg>Search hours of footage in seconds with natural language</li>
+        </ul>
+        <div class="prod__meta"><span class="prod__slot">On show through <b>the evening</b></span></div>
+      </div>
+      <div class="prod__vis" aria-hidden="true">
+        <svg viewBox="0 0 400 300">
+          <rect x="24" y="24" width="352" height="252" rx="14" fill="#101c45"/>
+          <g><rect x="40" y="40" width="156" height="104" rx="8" fill="#17275e"/><rect x="204" y="40" width="156" height="104" rx="8" fill="#17275e"/><rect x="40" y="152" width="156" height="104" rx="8" fill="#17275e"/><rect x="204" y="152" width="156" height="104" rx="8" fill="#17275e"/></g>
+          <g fill="#22346f"><path d="M40 120l40-30 30 20 40-34 46 40v24H40z"/><path d="M204 232l50-40 40 26 66-46v68H204z"/></g>
+          <rect x="250" y="64" width="40" height="62" rx="4" fill="none" stroke="#dd700b" stroke-width="2.5"/>
+          <rect x="250" y="56" width="58" height="12" rx="3" fill="#dd700b"/><text x="254" y="65" font-family="Montserrat" font-size="8" font-weight="700" fill="#fff">ALERT 0.96</text>
+          <rect x="74" y="176" width="34" height="56" rx="4" fill="none" stroke="#5cc8ff" stroke-width="2"/>
+          <rect x="120" y="186" width="30" height="46" rx="4" fill="none" stroke="#5cc8ff" stroke-width="2"/>
+          <g fill="#ff5a5a"><circle cx="54" cy="52" r="4"/><circle cx="218" cy="52" r="4"/><circle cx="54" cy="164" r="4"/><circle cx="218" cy="164" r="4"/></g>
+          <g font-family="Montserrat" font-size="8" font-weight="600" fill="#9fb0d8"><text x="62" y="55">CAM 01</text><text x="226" y="55">CAM 02</text><text x="62" y="167">CAM 03</text><text x="226" y="167">CAM 04</text></g>
+        </svg>
+        <span class="prod__vis-label">Illustrative preview</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- PARTNERS & SPONSORS · light (clients logo board) -->
+<section class="partners sec is-soft" id="partners" data-theme="light">
+  <div class="wrap">
+    <div class="rv">
+      <span class="lockup"><span class="lockup__mark">{{WORDMARK}}</span><span class="lockup__div"></span><span class="lockup__yr"><b>26</b><small>Kolkata</small></span></span>
+    </div>
+    <div class="partners__group rv">
+      <p class="partners__label">In association with</p>
+      <div class="partners__row partners__row--main">
+        <img class="aws" src="assets/aws-color.svg" alt="AWS"><i></i><img src="assets/redington-green.png" alt="Redington">
+      </div>
+    </div>
+    <div class="partners__group rv">
+      <p class="partners__label">Supporting sponsors</p>
+      <div class="partners__row partners__row--spons">
+        <img class="macaws" src="assets/sponsor-macaws.png" alt="Macaws Infotech"><img src="assets/sponsor-arodek.png" alt="Arodek"><img src="assets/sponsor-trendmicro.png" alt="Trend Micro">
+      </div>
+      <div class="partners__row partners__row--spons">
+        <img class="tall" src="assets/sponsor-qucatalyst.png" alt="QuCatalyst Corporate Services"><img src="assets/sponsor-rac.png" alt="RAC IT Solutions"><img class="tall" src="assets/sponsor-netcom.png" alt="Netcom Infotech">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VENUE · light (Calcutta Club: 22.5411, 88.3464) -->
+<section class="venue sec is-soft" id="venue" data-theme="light">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">Venue</span><h2>See you at <em>The Calcutta Club.</em></h2></div>
+      <p>One of Kolkata’s grand heritage clubs, on A.J.C. Bose Road in Bhowanipore — 17 December 2026, from 3:00 PM onwards.</p>
+    </div>
+    <div class="venue__grid">
+      <figure class="venue__photo rv">
+        <img src="assets/venue-calcutta-club.jpg" alt="The Calcutta Club heritage building and lawns, Kolkata" loading="lazy">
+        <figcaption><span>The Calcutta Club</span>A.J.C. Bose Road · Bhowanipore, Kolkata</figcaption>
+      </figure>
+      <div class="venue__info rv">
+        <dl>
+          <div><dt>Date</dt><dd>Thursday, 17 December 2026</dd></div>
+          <div><dt>Time</dt><dd>3:00 PM onwards<small>Welcome drinks from 3:00 PM · Networking &amp; cocktail dinner from 8:15 PM</small></dd></div>
+          <div><dt>Address</dt><dd>The Calcutta Club<small>241, Acharya Jagadish Chandra Bose Road, Bhowanipore, Kolkata, West Bengal 700020</small></dd></div>
+        </dl>
+        <div class="venue__actions">
+          <a class="btn btn--navy" href="https://www.google.com/maps/search/?api=1&amp;query=22.5411,88.3464" target="_blank" rel="noopener">Get directions<svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--line" href="#" data-ics>Add to calendar<svg><use href="#i-cal"/></svg></a>
+        </div>
+      </div>
+      <div class="venue__map rv">
+        <iframe title="Map showing The Calcutta Club, Kolkata" src="https://maps.google.com/maps?q=22.5411,88.3464&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a class="venue__coords" href="https://www.google.com/maps/search/?api=1&amp;query=22.5411,88.3464" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>22.5411° N, 88.3464° E</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" data-theme="dark">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <span class="lockup lockup--white"><span class="lockup__mark">{{WORDMARK}}</span><span class="lockup__div"></span><span class="lockup__yr"><b>26</b><small>Kolkata</small></span></span>
+        <span class="sep"></span>
+        <img src="assets/adamas-white.png" alt="Adamas Tech Consulting">
+      </div>
+      <ul class="foot__links">
+        <li><a href="#agenda">Agenda</a></li><li><a href="#guests">Guests</a></li><li><a href="#showcase">Showcase</a></li><li><a href="#partners">Partners</a></li><li><a href="#venue">Venue</a></li>
+      </ul>
+    </div>
+    <div class="foot__bot">
+      <span>© 2026 Adamas Tech Consulting · [Contact email] · [Phone number]</span>
+      <span>Innovision 26 · 17 Dec 2026 · The Calcutta Club, Kolkata</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(()=>{
+  const START = new Date('2026-12-17T15:00:00+05:30');
+  const END   = new Date('2026-12-17T23:00:00+05:30');
+
+  // countdown
+  const box=document.getElementById('count'), el=k=>box.querySelector(`[data-u="${k}"]`);
+  const pad=n=>String(n).padStart(2,'0');
+  function tick(){
+    let s=Math.max(0,Math.floor((START-Date.now())/1000));
+    if(s===0){box.innerHTML='<div style="grid-column:1/-1"><b style="font-size:18px">Happening now</b></div>';return clearInterval(t)}
+    el('d').textContent=pad(Math.floor(s/86400));el('h').textContent=pad(Math.floor(s%86400/3600));
+    el('m').textContent=pad(Math.floor(s%3600/60));el('s').textContent=pad(s%60);
+  }
+  const t=setInterval(tick,1000);tick();
+
+  // nav switches light/dark with the section under it
+  const nav=document.getElementById('nav');
+  const themed=[...document.querySelectorAll('[data-theme]')];
+  function navTheme(){
+    const y=nav.getBoundingClientRect().bottom-20;
+    const sec=themed.find(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y});
+    nav.classList.toggle('on-light',sec?.dataset.theme==='light');
+  }
+  addEventListener('scroll',navTheme,{passive:true});addEventListener('resize',navTheme);navTheme();
+
+  // reveal on scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(n=>io.observe(n));
+
+  // product tabs (click + arrow keys)
+  const tabs=[...document.querySelectorAll('[role=tab]')];
+  function sel(tab){
+    tabs.forEach(x=>{const on=x===tab;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
+  }
+  tabs.forEach((x,i)=>{
+    x.addEventListener('click',()=>sel(x));
+    x.addEventListener('keydown',e=>{
+      const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+      if(d){const n=tabs[(i+d+tabs.length)%tabs.length];sel(n);n.focus();e.preventDefault()}
+    });
+  });
+  sel(tabs[0]);
+
+  // add to calendar (.ics)
+  const f=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Adamas Tech//Innovision//EN','BEGIN:VEVENT',
+    'UID:innovision-2026@adamastech','DTSTAMP:'+f(new Date()),'DTSTART:'+f(START),'DTEND:'+f(END),
+    'SUMMARY:Innovision 26 · The Future Edition (Adamas Tech)','LOCATION:The Calcutta Club\\, 241 A.J.C. Bose Road\\, Bhowanipore\\, Kolkata 700020','GEO:22.5411;88.3464','DESCRIPTION:Keynotes\\, panels\\, the launch of Olli (Arivoo LMS AI agent) and a fireside chat with Sourav Ganguly.',
+    'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+  document.querySelectorAll('[data-ics]').forEach(a=>{a.href=url;a.download='innovision-26.ics'});
+
+})();
+</script>
+</body>
+</html>
