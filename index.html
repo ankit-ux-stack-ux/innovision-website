@@ -233,13 +233,42 @@ h1,h2,h3{font-family:var(--ff-head);font-weight:700;letter-spacing:-.01em;line-h
 .teaser p{margin-top:18px;max-width:44ch;font-size:17px;font-weight:300;line-height:1.6;color:#c7d3f1}
 .teaser__on{margin-top:28px;display:inline-flex;align-items:center;gap:12px;padding:10px 16px;border-radius:14px;background:#fff;font:500 13px/1 var(--ff-body);color:var(--muted)}
 .teaser__on img{height:24px;width:auto}
-.teaser__vis{position:relative;aspect-ratio:1;max-width:440px;justify-self:center;width:100%;border-radius:50%;overflow:hidden;background:#0a1230;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 120px -20px rgba(90,168,255,.55)}
-.teaser__vis img{position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover;object-position:30% center;filter:blur(22px) brightness(.55) saturate(1.3)}
-.teaser__veil{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;background:radial-gradient(circle at 50% 45%,rgba(6,16,58,.1),rgba(6,16,58,.7) 72%)}
-.teaser__veil b{font:700 clamp(84px,11vw,140px)/1 var(--ff-alt);color:#fff;text-shadow:0 0 40px rgba(90,168,255,.8)}
-.teaser__veil span{font:600 11px/1 var(--ff-head);letter-spacing:.2em;text-transform:uppercase;color:#bcdcff}
-@media (prefers-reduced-motion:no-preference){.teaser__vis{animation:pulse 4s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 160px -10px rgba(90,168,255,.75)}}}
-@media (max-width:900px){.teaser{grid-template-columns:1fr}.teaser__vis{max-width:320px}}
+.teaser__tags{list-style:none;margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.teaser__tags li{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font:600 12px/1 var(--ff-head);letter-spacing:.06em;color:#dbe6ff}
+.teaser__vis{position:relative;display:grid;justify-items:center;width:100%;max-width:460px;justify-self:center}
+.olli-stage{position:relative;width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(90,168,255,.38),rgba(31,111,224,.16) 45%,rgba(6,16,58,.55) 72%);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 120px -20px rgba(90,168,255,.55)}
+.olli-stage__ring{position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(188,220,255,.28)}
+.olli{position:absolute;left:14%;top:12%;width:72%}
+.olli img{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 30px rgba(2,6,23,.5))}
+.olli-shadow{position:absolute;left:32%;bottom:9%;width:36%;height:5%;border-radius:50%;background:rgba(2,6,23,.55);filter:blur(8px)}
+.olli-spark{position:absolute;width:14px;height:14px;background:#9fd0ff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.olli-spark.s1{top:10%;right:12%}.olli-spark.s2{top:38%;left:4%;width:10px;height:10px}.olli-spark.s3{bottom:18%;right:6%;width:18px;height:18px}
+.olli-bubble{position:absolute;top:2%;left:-12%;margin:0;padding:12px 18px;border-radius:18px 18px 4px 18px;background:#fff;color:var(--navy);font:600 15px/1.3 var(--ff-head);box-shadow:0 18px 40px -16px rgba(2,6,23,.6);white-space:nowrap}
+.teaser .olli-bubble{margin:0;max-width:none;color:var(--navy);font:600 15px/1.3 var(--ff-head)}
+.olli-bubble b{color:var(--accent)}
+.olli-date{margin-top:26px;font:600 11px/1 var(--ff-head);letter-spacing:.2em;text-transform:uppercase;color:#bcdcff}
+@media (prefers-reduced-motion:no-preference){
+  .teaser__vis .olli{transform:translateX(140vw) rotate(24deg);opacity:0}
+  .teaser__vis .olli-bubble{opacity:0;transform:scale(.6) translateY(10px);transform-origin:100% 100%}
+  .teaser__vis .olli-shadow{opacity:0}
+  .teaser__vis.in .olli{animation:olliIn 1.5s cubic-bezier(.2,.8,.2,1) .25s forwards,olliBob 3.2s ease-in-out 1.9s infinite}
+  .teaser__vis.in .olli-shadow{animation:fadeIn .6s ease 1.3s forwards,shadowBob 3.2s ease-in-out 1.9s infinite}
+  .teaser__vis.in .olli-bubble{animation:pop .5s cubic-bezier(.3,1.6,.5,1) 1.6s forwards}
+  .teaser__vis.in .olli-spark{animation:twinkle 2.6s ease-in-out infinite}
+  .olli-spark.s2{animation-delay:.8s!important}.olli-spark.s3{animation-delay:1.6s!important}
+  .olli-stage__ring{animation:spin 40s linear infinite}
+  .teaser__vis:hover .olli img{animation:wiggle .6s ease}
+}
+@keyframes olliIn{0%{transform:translateX(140vw) rotate(24deg);opacity:1}55%{transform:translateX(-8%) rotate(-8deg)}75%{transform:translateX(3%) rotate(4deg)}100%{transform:none;opacity:1}}
+@keyframes olliBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes shadowBob{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.85);opacity:.7}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes pop{to{opacity:1;transform:none}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wiggle{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@media (max-width:900px){.teaser .olli-bubble{left:0;top:-6%;font-size:13px}}
+@media (max-width:900px){.teaser{grid-template-columns:1fr}.teaser__vis{max-width:340px;margin-top:24px}}
 
 /* ---- partners & sponsors (light · clients logo board) ---- */
 .partners{text-align:center}
@@ -529,18 +558,25 @@ h1,h2,h3{font-family:var(--ff-head);font-weight:700;letter-spacing:-.01em;line-h
   </div>
 </section>
 
-<!-- LAUNCH TEASER · dark (minimal, builds curiosity) -->
+<!-- LAUNCH · dark (Olli intro; Olli flies in from the side) -->
 <section class="showcase sec is-dark bg-arc" id="showcase" data-theme="dark">
   <div class="wrap teaser">
     <div class="teaser__copy rv">
       <span class="eyebrow">Launching live · 7:15 PM</span>
       <h2>A new AI launch, <em>live on stage.</em></h2>
-      <p>Arivoo unveils its new AI agent at Innovision 26. Join us at 7:15 PM to see it first.</p>
+      <p>Say hello to Olli, Arivoo’s new AI agent. A friendly learning companion that answers questions, explains ideas and helps every learner find their way. Olli makes its debut at Innovision 26.</p>
+      <ul class="teaser__tags"><li>AI Tutor</li><li>Career Guide</li><li>Always on</li></ul>
       <div class="teaser__on"><span>An AI agent by</span><img src="assets/arivoo.png" alt="Arivoo"></div>
     </div>
-    <div class="teaser__vis rv" aria-hidden="true">
-      <img src="assets/olli.jpg" alt="">
-      <div class="teaser__veil"><b>?</b><span>Revealed 17 December · 7:15 PM</span></div>
+    <div class="teaser__vis rv">
+      <div class="olli-stage" aria-hidden="true">
+        <span class="olli-stage__ring"></span>
+        <span class="olli-spark s1"></span><span class="olli-spark s2"></span><span class="olli-spark s3"></span>
+        <div class="olli"><img src="assets/olli-cutout.png" alt=""></div>
+        <span class="olli-shadow"></span>
+      </div>
+      <p class="olli-bubble">Hoo! I’m <b>Olli</b>. See you at 7:15 PM.</p>
+      <span class="olli-date">Live on stage · 17 December · 7:15 PM</span>
     </div>
   </div>
 </section>
