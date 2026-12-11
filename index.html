@@ -112,6 +112,8 @@ h2:first-child{margin-top:0}
 .nav.on-light .nav__links a{color:var(--muted)}
 .nav.on-light .nav__links a:hover{background:var(--paper);color:var(--text)}
 .nav .btn{height:44px;padding:0 18px;font-size:14px}
+.nav__cta-pin{display:none}
+@media (max-width:900px){.nav .nav__cta{width:42px;height:42px;padding:0;justify-content:center;border-radius:50%;gap:0}.nav__cta span,.nav__cta .nav__cta-arr{display:none}.nav__cta .nav__cta-pin{display:block;width:20px;height:20px}.nav__bar{padding-right:8px}}
 @media (max-width:900px){.nav__links{display:none}.nav .btn{margin-left:auto}.nav__bar{height:58px;padding-left:18px}.nav__logo .lockup{font-size:19px}.nav__logo .lockup__yr b{font-size:17px}.nav__logo .lockup__yr small{font-size:8px}}
 
 /* ---- hero (dark · stage branding) ---- */
@@ -408,7 +410,7 @@ h2:first-child{margin-top:0}
       <li><a href="#partners">Partners</a></li>
       <li><a href="#venue">Venue</a></li>
     </ul>
-    <a class="btn btn--v" href="https://maps.app.goo.gl/8gj5eK1YGnTb2yf57" target="_blank" rel="noopener">Get directions<svg><use href="#i-arrow"/></svg></a>
+    <a class="btn btn--v nav__cta" href="https://maps.app.goo.gl/8gj5eK1YGnTb2yf57" target="_blank" rel="noopener" aria-label="Get directions to The Calcutta Club"><svg class="nav__cta-pin" aria-hidden="true"><use href="#i-pin"/></svg><span>Get directions</span><svg class="nav__cta-arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 </header>
 
