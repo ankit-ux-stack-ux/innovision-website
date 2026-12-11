@@ -236,37 +236,38 @@ h1,h2,h3{font-family:var(--ff-head);font-weight:700;letter-spacing:-.01em;line-h
 .teaser__tags{list-style:none;margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
 .teaser__tags li{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font:600 12px/1 var(--ff-head);letter-spacing:.06em;color:#dbe6ff}
 .teaser__vis{position:relative;display:grid;justify-items:center;width:100%;max-width:460px;justify-self:center}
-.olli-stage{position:relative;width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(90,168,255,.38),rgba(31,111,224,.16) 45%,rgba(6,16,58,.55) 72%);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 120px -20px rgba(90,168,255,.55)}
-.olli-stage__ring{position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(188,220,255,.28)}
-.olli{position:absolute;left:14%;top:12%;width:72%}
-.olli img{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 30px rgba(2,6,23,.5))}
-.olli-shadow{position:absolute;left:32%;bottom:9%;width:36%;height:5%;border-radius:50%;background:rgba(2,6,23,.55);filter:blur(8px)}
-.olli-spark{position:absolute;width:14px;height:14px;background:#9fd0ff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
-.olli-spark.s1{top:10%;right:12%}.olli-spark.s2{top:38%;left:4%;width:10px;height:10px}.olli-spark.s3{bottom:18%;right:6%;width:18px;height:18px}
-.olli-bubble{position:absolute;top:2%;left:-12%;margin:0;padding:12px 18px;border-radius:18px 18px 4px 18px;background:#fff;color:var(--navy);font:600 15px/1.3 var(--ff-head);box-shadow:0 18px 40px -16px rgba(2,6,23,.6);white-space:nowrap}
-.teaser .olli-bubble{margin:0;max-width:none;color:var(--navy);font:600 15px/1.3 var(--ff-head)}
+.olli-stage{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;isolation:isolate;cursor:pointer;background:radial-gradient(circle at 38% 30%,#7cc0ff 0%,#3b8cf0 28%,#1f6fe0 52%,#14479f 82%,#0e3580 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),inset 0 -30px 80px rgba(6,16,58,.45),0 0 120px -10px rgba(90,168,255,.6);transition:box-shadow .5s,transform .5s var(--ease)}
+.olli-stage:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.olli-stage__ring{position:absolute;inset:7%;border-radius:50%;border:1.5px dashed rgba(255,255,255,.3);z-index:0}
+.olli{position:absolute;left:16%;top:15%;width:68%;z-index:2;transform:translateX(115%) rotate(22deg);transition:transform .9s cubic-bezier(.34,1.45,.55,1)}
+.olli img{display:block;width:100%;height:auto;filter:drop-shadow(0 22px 26px rgba(2,6,23,.45))}
+.olli-shadow{position:absolute;left:33%;bottom:8%;width:34%;height:5%;border-radius:50%;background:rgba(2,6,23,.45);filter:blur(8px);z-index:1;opacity:0;transform:scale(.4);transition:opacity .4s .35s,transform .6s .35s var(--ease)}
+.olli-hint{position:absolute;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;gap:14px;transition:opacity .35s,transform .5s var(--ease)}
+.olli-hint b{font:700 clamp(84px,11vw,132px)/1 var(--ff-alt);color:#fff;text-shadow:0 0 40px rgba(255,255,255,.6)}
+.olli-hint__t{font:600 11px/1 var(--ff-head);letter-spacing:.2em;text-transform:uppercase;color:#e6f1ff}
+.h-touch{display:none}@media (hover:none){.h-mouse{display:none}.h-touch{display:inline}}
+.olli-spark{position:absolute;z-index:1;width:14px;height:14px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:.6}
+.olli-spark.s1{top:16%;right:20%}.olli-spark.s2{top:44%;left:10%;width:10px;height:10px}.olli-spark.s3{bottom:22%;right:12%;width:18px;height:18px}
+.teaser .olli-bubble{position:absolute;top:2%;left:-12%;z-index:3;margin:0;max-width:none;padding:12px 18px;border-radius:18px 18px 4px 18px;background:#fff;color:var(--navy);font:600 15px/1.3 var(--ff-head);box-shadow:0 18px 40px -16px rgba(2,6,23,.6);white-space:nowrap;opacity:0;transform:scale(.6) translateY(10px);transform-origin:100% 100%;transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
 .olli-bubble b{color:var(--accent)}
 .olli-date{margin-top:26px;font:600 11px/1 var(--ff-head);letter-spacing:.2em;text-transform:uppercase;color:#bcdcff}
+/* open state: hover (mouse), focus (keyboard) or tap (.is-open) */
+.teaser__vis:hover .olli,.teaser__vis.is-open .olli,.olli-stage:focus-visible .olli{transform:none}
+.teaser__vis:hover .olli-shadow,.teaser__vis.is-open .olli-shadow,.olli-stage:focus-visible .olli-shadow{opacity:1;transform:none}
+.teaser__vis:hover .olli-hint,.teaser__vis.is-open .olli-hint,.olli-stage:focus-visible .olli-hint{opacity:0;transform:translateX(-30%)}
+.teaser__vis:hover .olli-bubble,.teaser__vis.is-open .olli-bubble,.teaser__vis:has(.olli-stage:focus-visible) .olli-bubble{opacity:1;transform:none;transition-delay:.55s}
+.teaser__vis:hover .olli-stage,.teaser__vis.is-open .olli-stage{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -30px 80px rgba(6,16,58,.4),0 0 160px 0 rgba(90,168,255,.75)}
 @media (prefers-reduced-motion:no-preference){
-  .teaser__vis .olli{transform:translateX(140vw) rotate(24deg);opacity:0}
-  .teaser__vis .olli-bubble{opacity:0;transform:scale(.6) translateY(10px);transform-origin:100% 100%}
-  .teaser__vis .olli-shadow{opacity:0}
-  .teaser__vis.in .olli{animation:olliIn 1.5s cubic-bezier(.2,.8,.2,1) .25s forwards,olliBob 3.2s ease-in-out 1.9s infinite}
-  .teaser__vis.in .olli-shadow{animation:fadeIn .6s ease 1.3s forwards,shadowBob 3.2s ease-in-out 1.9s infinite}
-  .teaser__vis.in .olli-bubble{animation:pop .5s cubic-bezier(.3,1.6,.5,1) 1.6s forwards}
-  .teaser__vis.in .olli-spark{animation:twinkle 2.6s ease-in-out infinite}
-  .olli-spark.s2{animation-delay:.8s!important}.olli-spark.s3{animation-delay:1.6s!important}
+  .teaser__vis:hover .olli img,.teaser__vis.is-open .olli img{animation:olliBob 3s ease-in-out .9s infinite}
+  .olli-spark{animation:twinkle 2.6s ease-in-out infinite}.olli-spark.s2{animation-delay:.8s}.olli-spark.s3{animation-delay:1.6s}
   .olli-stage__ring{animation:spin 40s linear infinite}
-  .teaser__vis:hover .olli img{animation:wiggle .6s ease}
+  .olli-hint b{animation:pulseQ 2.4s ease-in-out infinite}
 }
-@keyframes olliIn{0%{transform:translateX(140vw) rotate(24deg);opacity:1}55%{transform:translateX(-8%) rotate(-8deg)}75%{transform:translateX(3%) rotate(4deg)}100%{transform:none;opacity:1}}
-@keyframes olliBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-@keyframes shadowBob{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.85);opacity:.7}}
-@keyframes fadeIn{to{opacity:1}}
-@keyframes pop{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.olli,.olli-bubble,.olli-hint,.olli-shadow{transition:none}}
+@keyframes olliBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes wiggle{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes pulseQ{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 @media (max-width:900px){.teaser .olli-bubble{left:0;top:-6%;font-size:13px}}
 @media (max-width:900px){.teaser{grid-template-columns:1fr}.teaser__vis{max-width:340px;margin-top:24px}}
 
@@ -569,13 +570,14 @@ h1,h2,h3{font-family:var(--ff-head);font-weight:700;letter-spacing:-.01em;line-h
       <div class="teaser__on"><span>An AI agent by</span><img src="assets/arivoo.png" alt="Arivoo"></div>
     </div>
     <div class="teaser__vis rv">
-      <div class="olli-stage" aria-hidden="true">
-        <span class="olli-stage__ring"></span>
-        <span class="olli-spark s1"></span><span class="olli-spark s2"></span><span class="olli-spark s3"></span>
-        <div class="olli"><img src="assets/olli-cutout.png" alt=""></div>
-        <span class="olli-shadow"></span>
+      <div class="olli-stage" id="olliStage" role="button" tabindex="0" aria-label="Meet Olli">
+        <span class="olli-stage__ring" aria-hidden="true"></span>
+        <span class="olli-spark s1" aria-hidden="true"></span><span class="olli-spark s2" aria-hidden="true"></span><span class="olli-spark s3" aria-hidden="true"></span>
+        <span class="olli-hint" aria-hidden="true"><b>?</b><span class="olli-hint__t"><span class="h-mouse">Hover</span><span class="h-touch">Tap</span> to meet our AI agent</span></span>
+        <div class="olli" aria-hidden="true"><img src="assets/olli-cutout.png" alt=""></div>
+        <span class="olli-shadow" aria-hidden="true"></span>
       </div>
-      <p class="olli-bubble">Hoo! I’m <b>Olli</b>. See you at 7:15 PM.</p>
+      <p class="olli-bubble" aria-hidden="true">Hoo! I’m <b>Olli</b>. See you at 7:15 PM.</p>
       <span class="olli-date">Live on stage · 17 December · 7:15 PM</span>
     </div>
   </div>
@@ -739,6 +741,15 @@ h1,h2,h3{font-family:var(--ff-head);font-weight:700;letter-spacing:-.01em;line-h
       if(inView&&!vf&&!reduce)startReel(false);
       else if(vf)vcmd(inView?'play':'pause');
     },{threshold:.35}).observe(play);
+  }
+
+  // Olli: hover shows on desktop; tap or Enter toggles
+  const ostage=document.getElementById('olliStage');
+  if(ostage){
+    const vis=ostage.closest('.teaser__vis');
+    ostage.addEventListener('click',()=>vis.classList.toggle('is-open'));
+    ostage.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();vis.classList.toggle('is-open')}});
+    vis.addEventListener('mouseleave',()=>vis.classList.remove('is-open'));
   }
 
   // add to calendar (.ics)
