@@ -292,8 +292,11 @@ h2:first-child{margin-top:0}
 .partners__row img:hover{transform:scale(1.04)}
 .partners__row--main img{height:clamp(44px,6vw,68px)}
 .partners__row--main img.aws{height:clamp(46px,6.2vw,72px)}
-.partners__row--spons img{height:clamp(34px,4.4vw,52px)}
-.partners__row--spons img.macaws{height:clamp(52px,6.4vw,76px)}
+.partners__row--spons{flex-wrap:nowrap;gap:clamp(20px,3.4vw,48px)}
+.partners__row--spons img{height:clamp(24px,3vw,38px);max-width:16%;object-fit:contain}
+.partners__row--spons img.tall{height:clamp(30px,3.6vw,46px)}
+.partners__row--spons img.macaws{height:clamp(36px,4.4vw,56px)}
+@media (max-width:760px){.partners__row--spons{flex-wrap:wrap;gap:24px 32px}.partners__row--spons img{max-width:40%;height:34px}.partners__row--spons img.tall{height:40px}.partners__row--spons img.macaws{height:50px}}
 @media (max-width:520px){.partners__row i{display:none}}
 
 /* ---- teaser video (light) ---- */
@@ -571,10 +574,7 @@ h2:first-child{margin-top:0}
     <div class="partners__group rv">
       <p class="partners__label">Supporting sponsors</p>
       <div class="partners__row partners__row--spons">
-        <img class="macaws" src="assets/sponsor-macaws.png" alt="Macaws Infotech"><img src="assets/sponsor-arodek.png" alt="Arodek"><img src="assets/sponsor-trendmicro.png" alt="Trend Micro">
-      </div>
-      <div class="partners__row partners__row--spons">
-        <img class="tall" src="assets/sponsor-qucatalyst.png" alt="QuCatalyst Corporate Services"><img src="assets/sponsor-rac.png" alt="RAC IT Solutions"><img class="tall" src="assets/sponsor-netcom.png" alt="Netcom Infotech">
+        <img class="macaws" src="assets/sponsor-macaws.png" alt="Macaws Infotech"><img src="assets/sponsor-arodek.png" alt="Arodek"><img src="assets/sponsor-trendmicro.png" alt="Trend Micro"><img class="tall" src="assets/sponsor-qucatalyst.png" alt="QuCatalyst Corporate Services"><img src="assets/sponsor-rac.png" alt="RAC IT Solutions"><img class="tall" src="assets/sponsor-netcom.png" alt="Netcom Infotech">
       </div>
     </div>
   </div>
