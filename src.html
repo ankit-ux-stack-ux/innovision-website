@@ -181,6 +181,17 @@ h2:first-child{margin-top:0}
 .slot--v .slot__tag{background:var(--accent);color:#fff}
 .slot__card h3{margin-top:10px;font-size:19px;color:var(--text)}
 .slot__card p{margin-top:6px;color:var(--muted);font-size:14.5px}
+.slot__card .slot__sub{margin-top:14px;font:600 10.5px/1 var(--ff-head);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.slot__panel{list-style:none;margin-top:10px;display:grid;grid-template-columns:1fr;gap:8px}
+.slot__panel li{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:12px;background:var(--paper,#f3f6fc);box-shadow:inset 0 0 0 1px var(--line)}
+.slot__panel img{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:center 20%}
+.slot__panel b,.slot__mod b{display:block;font:600 14.5px/1.25 var(--ff-head);color:var(--text)}
+.slot__panel small,.slot__mod small{display:block;margin-top:3px;font-size:12.5px;line-height:1.35;color:var(--muted)}
+.slot__mod{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.slot__mod-k{font:600 10.5px/1 var(--ff-head);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.slot__mod-v{display:flex;align-items:center;gap:10px}
+.slot__mod i{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#c9dbff,#e9f1ff);display:grid;place-items:center;font:700 12px/1 var(--ff-head);font-style:normal;color:var(--navy)}
+@media (max-width:760px){.slot__panel{grid-template-columns:1fr}}
 .slot__who{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--text)}
 .slot__who i{flex:none;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#c9dbff,#e9f1ff);display:grid;place-items:center;font:700 11px/1 var(--ff-head);font-style:normal;color:var(--navy)}
 @media (max-width:900px){.agenda__wrap{grid-template-columns:1fr}.agenda__aside{position:relative;top:auto}}
@@ -511,7 +522,7 @@ h2:first-child{margin-top:0}
         <li class="slot rv"><div class="slot__time">4:40<small>PM</small></div><div class="slot__card"><span class="slot__tag">Sponsor panel</span><h3>Sponsor panel with ITC, Trend Micro &amp; Arodek</h3><div class="slot__who"><i>SR</i>Moderated by Saumya Subhra Roy · MD, Adamas Tech Consulting</div></div></li>
         <li class="slot rv"><div class="slot__time">5:00<small>PM</small></div><div class="slot__card"><span class="slot__tag">Address</span><h3>Chairman’s address</h3><div class="slot__who"><i>SR</i>Prof. (Dr.) Samit Ray · Chairman, Rice Adamas Group</div></div></li>
         <li class="slot rv"><div class="slot__time">5:10<small>PM</small></div><div class="slot__card"><span class="slot__tag">Keynote address</span><h3>“AI Everywhere — For Every Indian”</h3><div class="slot__who"><i>BD</i>Biswajit Das · Head, Data &amp; AI, AWS</div></div></li>
-        <li class="slot rv"><div class="slot__time">6:00<small>PM</small></div><div class="slot__card"><span class="slot__tag">Panel discussion</span><h3>Industry panel</h3><p>Sachin Tayal (MD, Protiviti), Meer Afsar Ali (Media Personality) and Aman Kumar Gupta (CBO, Vedant Fashions / Manyavar-Mohey).</p><div class="slot__who"><i>KC</i>Moderated by Koushik Chatterjee · CEO, Adamas Tech Consulting</div></div></li>
+        <li class="slot rv"><div class="slot__time">6:00<small>PM</small></div><div class="slot__card"><span class="slot__tag">Panel discussion</span><h3>Industry panel</h3><p class="slot__sub">Panellists</p><ul class="slot__panel"><li><img src="assets/guests/sachin-tayal.jpg" alt="" loading="lazy"><span><b>Sachin Tayal</b><small>MD, Protiviti</small></span></li><li><img src="assets/guests/meer-afsar-ali.jpg" alt="" loading="lazy"><span><b>Meer Afsar Ali</b><small>Media Personality</small></span></li><li><img src="assets/guests/aman-kumar-gupta.jpg" alt="" loading="lazy"><span><b>Aman Kumar Gupta</b><small>CBO, Vedant Fashions / Manyavar-Mohey</small></span></li></ul><div class="slot__mod"><span class="slot__mod-k">Moderator</span><span class="slot__mod-v"><i>KC</i><span><b>Koushik Chatterjee</b><small>CEO, Adamas Tech Consulting</small></span></span></div></div></li>
         <li class="slot slot--v rv"><div class="slot__time">7:15<small>PM</small></div><div class="slot__card"><span class="slot__tag">Product launch</span><h3>Arivoo Learn &amp; Olli</h3><p>Live launch of Arivoo’s agentic experiential learning platform.</p><div class="slot__who"><i>RS</i>Rajat Subhra Roy &amp; Samit Deb</div></div></li>
         <li class="slot slot--v rv"><div class="slot__time">7:25<small>PM</small></div><div class="slot__card"><span class="slot__tag">Fireside chat</span><h3>Sourav Ganguly in conversation</h3><div class="slot__who"><i>AA</i>with Amit Anshu · GM &amp; Segment Leader, AWS</div></div></li>
         <li class="slot rv"><div class="slot__time">7:50<small>PM</small></div><div class="slot__card"><span class="slot__tag">Recognition</span><h3>Awards &amp; recognition</h3></div></li>
