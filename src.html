@@ -134,12 +134,6 @@ h2:first-child{margin-top:0}
 .hero__lead{margin-top:24px;max-width:46ch;font-size:17px;color:#c4d1ee;font-weight:300}
 .hero__lead b{font-weight:600;color:#fff}
 .hero__cta{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
-.hero__assoc{margin-top:44px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
-.hero__assoc span{font:400 13px/1 var(--ff-body);color:#9fb0d8}
-.hero__assoc .logos{display:flex;align-items:center;gap:20px}
-.hero__assoc .logos i{width:1px;height:28px;background:rgba(255,255,255,.35)}
-.hero__assoc img{height:26px;width:auto}
-.hero__assoc img.aws{height:30px}
 .ticket{border-radius:22px;padding:28px;background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.03));backdrop-filter:blur(22px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 40px 80px -40px rgba(0,0,0,.85)}
 .ticket__row{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px dashed rgba(255,255,255,.18)}
 .ticket__row:first-child{padding-top:0}
@@ -282,22 +276,30 @@ h2:first-child{margin-top:0}
 @media (max-width:900px){.teaser{grid-template-columns:1fr}.teaser__vis{max-width:340px;margin-top:24px}}
 
 /* ---- partners & sponsors (light · clients logo board) ---- */
-.partners{text-align:center}
-.partners .lockup{font-size:clamp(28px,4vw,52px)}
-.partners__group{margin-top:clamp(36px,5vw,56px)}
-.partners__label{font:600 13px/1 var(--ff-head);letter-spacing:.3em;text-transform:uppercase;color:var(--text)}
-.partners__row{margin-top:24px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px clamp(28px,5vw,64px)}
-.partners__row i{width:1px;height:56px;background:#b9c8de}
-.partners__row img{width:auto;transition:transform .3s var(--ease)}
-.partners__row img:hover{transform:scale(1.04)}
-.partners__row--main img{height:clamp(44px,6vw,68px)}
-.partners__row--main img.aws{height:clamp(46px,6.2vw,72px)}
-.partners__row--spons{flex-wrap:nowrap;gap:clamp(20px,3.4vw,48px)}
-.partners__row--spons img{height:clamp(24px,3vw,38px);max-width:16%;object-fit:contain}
-.partners__row--spons img.tall{height:clamp(30px,3.6vw,46px)}
-.partners__row--spons img.macaws{height:clamp(36px,4.4vw,56px)}
-@media (max-width:760px){.partners__row--spons{flex-wrap:wrap;gap:24px 32px}.partners__row--spons img{max-width:40%;height:34px}.partners__row--spons img.tall{height:40px}.partners__row--spons img.macaws{height:50px}}
-@media (max-width:520px){.partners__row i{display:none}}
+.partners{position:relative;padding:clamp(28px,3.4vw,40px) 0;background:#fff;border-bottom:1px solid var(--line)}
+.partners__strip{display:flex;align-items:center;justify-content:space-between;gap:clamp(20px,3vw,40px)}
+.partners__grp{display:flex;flex-direction:column;gap:14px;min-width:0}
+.partners__grp:last-child{flex:1}
+.partners__label{font:600 10.5px/1 var(--ff-head);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.partners__logos{display:flex;align-items:center;gap:clamp(18px,2.6vw,36px)}
+.partners__logos--spons{justify-content:space-between}
+.partners__logos img{width:auto;height:clamp(22px,2.6vw,32px);max-width:none;object-fit:contain;transition:transform .3s var(--ease)}
+.partners__logos img:hover{transform:scale(1.05)}
+.partners__logos img.aws{height:clamp(26px,3vw,38px)}
+.partners__logos img.red{height:clamp(24px,2.8vw,34px)}
+.partners__logos img.tall{height:clamp(26px,3.1vw,38px)}
+.partners__logos img.macaws{height:clamp(30px,3.6vw,46px)}
+.partners__div{align-self:stretch;width:1px;background:var(--line);flex:none}
+@media (max-width:900px){
+  .partners__strip.is-line{flex-direction:column;align-items:center;gap:18px}
+  .partners__line{display:flex;width:100%;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .partners__line .marq{display:flex;align-items:center;gap:36px;padding-right:36px;flex:none}
+  .partners__line img{height:28px;width:auto}.partners__line img.aws{height:30px}.partners__line img.tall{height:34px}.partners__line img.macaws{height:40px}
+}
+@media (max-width:900px) and (prefers-reduced-motion:no-preference){
+  .partners__line .marq{animation:marq 26s linear infinite}
+  @keyframes marq{to{transform:translateX(-100%)}}
+}
 
 /* ---- teaser video (light) ---- */
 .reel__about{margin-top:clamp(48px,7vw,96px)}
@@ -420,10 +422,6 @@ h2:first-child{margin-top:0}
       <div class="hero__cta">
         <a class="btn btn--v" href="#agenda">View agenda<svg><use href="#i-arrow"/></svg></a>
       </div>
-      <div class="hero__assoc">
-        <span>In association with</span>
-        <div class="logos"><img src="assets/redington-white.png" alt="Redington"><i></i><img class="aws" src="assets/aws-white.svg" alt="AWS"></div>
-      </div>
     </div>
     <aside class="ticket" aria-label="Event details">
       <div class="ticket__row">
@@ -445,6 +443,25 @@ h2:first-child{margin-top:0}
         <div><b data-u="s">00</b><span>Secs</span></div>
       </div>
     </aside>
+  </div>
+</section>
+
+<!-- PARTNERS · light logo strip, right under the hero -->
+<section class="partners is-light" id="partners" data-theme="light" aria-label="Partners and sponsors">
+  <div class="wrap partners__strip rv">
+    <div class="partners__grp partners__grp--main">
+      <p class="partners__label">In association with</p>
+      <div class="partners__logos">
+        <img class="aws" src="assets/aws-color.svg" alt="AWS"><img class="red" src="assets/redington-green.png" alt="Redington">
+      </div>
+    </div>
+    <i class="partners__div" aria-hidden="true"></i>
+    <div class="partners__grp">
+      <p class="partners__label">Supporting sponsors</p>
+      <div class="partners__logos partners__logos--spons">
+        <img class="macaws" src="assets/sponsor-macaws.png" alt="Macaws Infotech"><img src="assets/sponsor-arodek.png" alt="Arodek"><img src="assets/sponsor-trendmicro.png" alt="Trend Micro"><img class="tall" src="assets/sponsor-qucatalyst.png" alt="QuCatalyst Corporate Services"><img src="assets/sponsor-rac.png" alt="RAC IT Solutions"><img class="tall" src="assets/sponsor-netcom.png" alt="Netcom Infotech">
+      </div>
+    </div>
   </div>
 </section>
 
@@ -555,27 +572,6 @@ h2:first-child{margin-top:0}
       </div>
       <p class="olli-bubble" aria-hidden="true">Hoo! I’m <b>Olli</b>. See you at 7:15 PM.</p>
       <span class="olli-date">Live on stage · 17 December · 7:15 PM</span>
-    </div>
-  </div>
-</section>
-
-<!-- PARTNERS & SPONSORS · light (clients logo board) -->
-<section class="partners sec is-soft" id="partners" data-theme="light">
-  <div class="wrap">
-    <div class="rv">
-      <span class="lockup"><span class="lockup__mark">{{WORDMARK}}</span><span class="lockup__div"></span><span class="lockup__yr"><b>26</b><small>Kolkata</small></span></span>
-    </div>
-    <div class="partners__group rv">
-      <p class="partners__label">In association with</p>
-      <div class="partners__row partners__row--main">
-        <img class="aws" src="assets/aws-color.svg" alt="AWS"><i></i><img src="assets/redington-green.png" alt="Redington">
-      </div>
-    </div>
-    <div class="partners__group rv">
-      <p class="partners__label">Supporting sponsors</p>
-      <div class="partners__row partners__row--spons">
-        <img class="macaws" src="assets/sponsor-macaws.png" alt="Macaws Infotech"><img src="assets/sponsor-arodek.png" alt="Arodek"><img src="assets/sponsor-trendmicro.png" alt="Trend Micro"><img class="tall" src="assets/sponsor-qucatalyst.png" alt="QuCatalyst Corporate Services"><img src="assets/sponsor-rac.png" alt="RAC IT Solutions"><img class="tall" src="assets/sponsor-netcom.png" alt="Netcom Infotech">
-      </div>
     </div>
   </div>
 </section>
@@ -699,6 +695,16 @@ h2:first-child{margin-top:0}
     ostage.addEventListener('click',()=>vis.classList.toggle('is-open'));
     ostage.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();vis.classList.toggle('is-open')}});
     vis.addEventListener('mouseleave',()=>vis.classList.remove('is-open'));
+  }
+
+  // partners: on small screens all eight logos run in one scrolling line
+  const strip=document.querySelector('.partners__strip');
+  if(strip && matchMedia('(max-width:900px)').matches){
+    const imgs=[...strip.querySelectorAll('.partners__logos img')];
+    const line=document.createElement('div');line.className='partners__line';
+    const t1=document.createElement('div');t1.className='marq';imgs.forEach(i=>t1.appendChild(i));line.appendChild(t1);
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const t2=t1.cloneNode(true);t2.setAttribute('aria-hidden','true');t2.querySelectorAll('img').forEach(i=>i.alt='');line.appendChild(t2)}
+    strip.innerHTML='<p class="partners__label">Partners &amp; sponsors</p>';strip.appendChild(line);strip.classList.add('is-line');
   }
 
   // add to calendar (.ics)
