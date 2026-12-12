@@ -467,7 +467,7 @@ h2:first-child{margin-top:0}
         <h2>Leading beyond the <b>algorithm.</b></h2>
       </div>
       <div class="about__copy rv">
-        <p>Innovision 26 is Adamas Tech Consulting’s flagship technology evening in Kolkata, bringing together CTOs, CIOs and business heads to explore how artificial intelligence is reshaping industry. Held in association with AWS and Redington, the evening features a keynote address, sponsor and industry panels, the launch of the Arivoo LMS AI agent Olli, and a fireside chat with Sourav Ganguly — closing with award presentations and a networking dinner.</p>
+        <p>Innovision 26 is Adamas Tech Consulting’s flagship technology evening in Kolkata, bringing together CTOs, CIOs and business heads to explore how artificial intelligence is reshaping industry. Held in association with AWS and Redington, the evening features a keynote address, sponsor and industry panels, the launch of Arivoo Learn and Olli, and a fireside chat with Sourav Ganguly — closing with award presentations and a networking dinner.</p>
       </div>
     </div>
   </div>
@@ -494,7 +494,7 @@ h2:first-child{margin-top:0}
         <li class="slot rv"><div class="slot__time">5:00<small>PM</small></div><div class="slot__card"><span class="slot__tag">Address</span><h3>Chairman’s address</h3><div class="slot__who"><i>SR</i>Prof. (Dr.) Samit Ray · Chairman, Rice Adamas Group</div></div></li>
         <li class="slot rv"><div class="slot__time">5:10<small>PM</small></div><div class="slot__card"><span class="slot__tag">Keynote address</span><h3>“AI Everywhere — For Every Indian”</h3><div class="slot__who"><i>BD</i>Biswajit Das · Head, Data &amp; AI, AWS</div></div></li>
         <li class="slot rv"><div class="slot__time">6:00<small>PM</small></div><div class="slot__card"><span class="slot__tag">Panel discussion</span><h3>Industry panel</h3><p>Sachin Tayal (MD, Protiviti), Meer Afsar Ali (Media Personality) and Aman Kumar Gupta (CBO, Vedant Fashions / Manyavar-Mohey).</p><div class="slot__who"><i>KC</i>Moderated by Koushik Chatterjee · CEO, Adamas Tech Consulting</div></div></li>
-        <li class="slot slot--v rv"><div class="slot__time">7:15<small>PM</small></div><div class="slot__card"><span class="slot__tag">LMS launch</span><h3>Arivoo LMS &amp; Olli</h3><p>Live launch of the Arivoo AI agent.</p><div class="slot__who"><i>RS</i>Rajat Subhra Roy &amp; Samit Deb</div></div></li>
+        <li class="slot slot--v rv"><div class="slot__time">7:15<small>PM</small></div><div class="slot__card"><span class="slot__tag">Product launch</span><h3>Arivoo Learn &amp; Olli</h3><p>Live launch of Arivoo’s agentic experiential learning platform.</p><div class="slot__who"><i>RS</i>Rajat Subhra Roy &amp; Samit Deb</div></div></li>
         <li class="slot slot--v rv"><div class="slot__time">7:25<small>PM</small></div><div class="slot__card"><span class="slot__tag">Fireside chat</span><h3>Sourav Ganguly in conversation</h3><div class="slot__who"><i>AA</i>with Amit Anshu · GM &amp; Segment Leader, AWS</div></div></li>
         <li class="slot rv"><div class="slot__time">7:50<small>PM</small></div><div class="slot__card"><span class="slot__tag">Recognition</span><h3>Awards &amp; recognition</h3></div></li>
         <li class="slot rv"><div class="slot__time">8:10<small>PM</small></div><div class="slot__card"><span class="slot__tag">Closing</span><h3>Closing words</h3><div class="slot__who"><i>KC</i>Koushik Chatterjee · CEO, Adamas Tech Consulting</div></div></li>
@@ -705,7 +705,7 @@ h2:first-child{margin-top:0}
   const f=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Adamas Tech//Innovision//EN','BEGIN:VEVENT',
     'UID:innovision-2026@adamastech','DTSTAMP:'+f(new Date()),'DTSTART:'+f(START),'DTEND:'+f(END),
-    'SUMMARY:Innovision 26 (Adamas Tech)','LOCATION:The Calcutta Club\\, 241 A.J.C. Bose Road\\, Bhowanipore\\, Kolkata 700020','GEO:22.5412955;88.3464455','DESCRIPTION:Keynotes\\, panels\\, the launch of Olli (Arivoo LMS AI agent) and a fireside chat with Sourav Ganguly.',
+    'SUMMARY:Innovision 26 (Adamas Tech)','LOCATION:The Calcutta Club\\, 241 A.J.C. Bose Road\\, Bhowanipore\\, Kolkata 700020','GEO:22.5412955;88.3464455','DESCRIPTION:Keynotes\\, panels\\, the launch of Arivoo Learn and Olli and a fireside chat with Sourav Ganguly.',
     'END:VEVENT','END:VCALENDAR'].join('\r\n');
   const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
   document.querySelectorAll('[data-ics]').forEach(a=>{a.href=url;a.download='innovision-26.ics'});
